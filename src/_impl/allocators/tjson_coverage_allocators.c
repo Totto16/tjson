@@ -7,21 +7,22 @@
 #include "../../tjson/impl_variants.h"
 #include "../../tjson/variants.h"
 
-GENERATE_VARIANT_ALL_ALLOCATOR_FUNCTION_HANDLE_CONTENT()
+GENERATE_VARIANT_ALL_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT()
 
 struct AllocatorFunctionHandleImpl {
-	AllocatorFunctionHandleContent content;
+	TjsonHelpersAllocatorFunctionHandleContent content;
 	AllocatorFunctionType type;
 };
 
 static bool handle_should_fail_impl(AllocatorFunctionHandle* const handle) {
-	SWITCH_ALLOCATOR_FUNCTION_HANDLE_CONTENT(handle->content) { // GCOVR_EXCL_BR_WITHOUT_HIT: 1/4
-		CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_ALWAYS() {
+	SWITCH_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT(
+	    handle->content) { // GCOVR_EXCL_BR_WITHOUT_HIT: 1/4
+		CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_ALWAYS() {
 			return true;
 		}
 		VARIANT_CASE_END(); // GCOVR_EXCL_LINE
 		                    // clang-format off
-		CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF(&(handle->content)) { // GCOVR_EXCL_BR_WITHOUT_HIT: 2/4
+		CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF(&(handle->content)) { // GCOVR_EXCL_BR_WITHOUT_HIT: 2/4
 			                // clang-format on
 			size_t* const count = &(fail_after->count);
 
@@ -38,11 +39,11 @@ static bool handle_should_fail_impl(AllocatorFunctionHandle* const handle) {
 
 			return result;
 		change_to_never_fail:
-			handle->content = new_allocator_function_handle_content_fail_never();
+			handle->content = new_tjson_helpers_allocator_function_handle_content_fail_never();
 			return result;
 		}
 		VARIANT_CASE_END(); // GCOVR_EXCL_LINE
-		CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_NEVER() {
+		CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_NEVER() {
 			return false;
 		}
 		VARIANT_CASE_END(); // GCOVR_EXCL_LINE
@@ -137,7 +138,7 @@ AllocatorFunctionHandle* tjson_coverage_allocator_get_handle(const AllocatorFunc
 	}
 
 	*allocated = (AllocatorFunctionHandle){
-	    .content = new_allocator_function_handle_content_fail_never(), .type = type};
+	    .content = new_tjson_helpers_allocator_function_handle_content_fail_never(), .type = type};
 
 	*to_use = allocated;
 
@@ -145,18 +146,18 @@ AllocatorFunctionHandle* tjson_coverage_allocator_get_handle(const AllocatorFunc
 }
 
 bool tjson_coverage_allocator_handle_fail_always(AllocatorFunctionHandle* const handle) {
-	handle->content = new_allocator_function_handle_content_fail_always();
+	handle->content = new_tjson_helpers_allocator_function_handle_content_fail_always();
 	return true;
 }
 
 bool tjson_coverage_allocator_handle_fail_after(AllocatorFunctionHandle* const handle,
                                                 size_t count) {
-	handle->content = new_allocator_function_handle_content_fail_after(count);
+	handle->content = new_tjson_helpers_allocator_function_handle_content_fail_after(count);
 	return true;
 }
 
 bool tjson_coverage_allocator_handle_fail_never(AllocatorFunctionHandle* const handle) {
-	handle->content = new_allocator_function_handle_content_fail_never();
+	handle->content = new_tjson_helpers_allocator_function_handle_content_fail_never();
 	return true;
 }
 

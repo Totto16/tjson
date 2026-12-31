@@ -5,7 +5,7 @@
  * with: c_variant_generator
  * version: 1.1.4
  * commit: a34d98e9816d
- * date: 2026-12-31T21:45:55.559Z
+ * date: 2026-12-31T22:41:04.381Z
  * repo: https://github.com/Totto16/c_variant_generator
  * lang: JS / TS
  * ABI: v1.0.1
@@ -3009,64 +3009,69 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 //  https://github.com/Totto16/trc/commit/07901470b42f00e415f15d9985b524d2a5aa3b00
 #pragma GCC poison _variant_tag_for_tjson_helpers_utf8_data_result_tag_member _variant_data_for_tjson_helpers_utf8_data_result_data_member _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_utf8_data_result_variant_impl _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_utf8_data_result_variant_impl _AnonymousUnionForVariantTjsonHelpersUtf8DataResultImpl_DONT_USE AssertTypeImplForTjsonHelpersUtf8DataResultImpl_1_DONT_USE_ AssertTypeImplForTjsonHelpersUtf8DataResultImpl_2_DONT_USE_
 
-#define VARIANT_ALLOCATOR_FUNCTION_HANDLE_CONTENT_STATE_ASSERT(state, expected_state) \
-	VARIANT_STATE_ASSERT(state, expected_state, allocator_function_handle_content, \
-	                     "AllocatorFunctionHandleContent")
+#define VARIANT_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_STATE_ASSERT(state, \
+                                                                             expected_state) \
+	VARIANT_STATE_ASSERT(state, expected_state, tjson_helpers_allocator_function_handle_content, \
+	                     "TjsonHelpersAllocatorFunctionHandleContent")
 
-#define GENERATE_VARIANT_ENUM_ALLOCATOR_FUNCTION_HANDLE_CONTENT() \
+#define GENERATE_VARIANT_ENUM_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT() \
 	/* @enum value */ \
 	typedef enum _IMPL_JSON_IMPL_VARIANTS_C_23_NARROW_ENUM_TO(uint8_t) { \
-		AllocatorFunctionHandleTypeFailAlways = 0, \
-		AllocatorFunctionHandleTypeFailAfter, \
-		AllocatorFunctionHandleTypeFailNever \
-	} AllocatorFunctionHandleType;
+		TjsonHelpersAllocatorFunctionHandleTypeFailAlways = 0, \
+		TjsonHelpersAllocatorFunctionHandleTypeFailAfter, \
+		TjsonHelpersAllocatorFunctionHandleTypeFailNever \
+	} TjsonHelpersAllocatorFunctionHandleType;
 
-#define GENERATE_VARIANT_CORE_ALLOCATOR_FUNCTION_HANDLE_CONTENT() \
+#define GENERATE_VARIANT_CORE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT() \
 	__INTERNAL_VARIANT_DECLARATION_START_IMPL_() \
 	typedef struct { \
 		size_t count; \
-	} _variant_impl_unnamed_struct_for_variant_allocator_function_handle_content_id_2_name_fail_after_impl_; \
+	} _variant_impl_unnamed_struct_for_variant_tjson_helpers_allocator_function_handle_content_id_2_name_fail_after_impl_; \
 \
 	/* raw union for variant */ \
 	typedef union { \
-		_variant_impl_unnamed_struct_for_variant_allocator_function_handle_content_id_2_name_fail_after_impl_ \
+		_variant_impl_unnamed_struct_for_variant_tjson_helpers_allocator_function_handle_content_id_2_name_fail_after_impl_ \
 		    fail_after; \
-	} _AnonymousUnionForVariantAllocatorFunctionHandleContentImpl_DONT_USE; \
+	} _AnonymousUnionForVariantTjsonHelpersAllocatorFunctionHandleContentImpl_DONT_USE; \
 \
 	/* tagged union (variant) implementation */ \
 	typedef struct { \
-		AllocatorFunctionHandleType _variant_tag_for_allocator_function_handle_content_tag_member; \
-		_AnonymousUnionForVariantAllocatorFunctionHandleContentImpl_DONT_USE \
-		    _variant_data_for_allocator_function_handle_content_data_member; \
-	} AllocatorFunctionHandleContent; \
+		TjsonHelpersAllocatorFunctionHandleType \
+		    _variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member; \
+		_AnonymousUnionForVariantTjsonHelpersAllocatorFunctionHandleContentImpl_DONT_USE \
+		    _variant_data_for_tjson_helpers_allocator_function_handle_content_data_member; \
+	} TjsonHelpersAllocatorFunctionHandleContent; \
 	typedef struct { \
-		AllocatorFunctionHandleType _variant_tag_for_allocator_function_handle_content_tag_member; \
-		_AnonymousUnionForVariantAllocatorFunctionHandleContentImpl_DONT_USE \
-		    _variant_data_for_allocator_function_handle_content_data_member; \
-	} AssertTypeImplForAllocatorFunctionHandleContentImpl_1_DONT_USE_; \
+		TjsonHelpersAllocatorFunctionHandleType \
+		    _variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member; \
+		_AnonymousUnionForVariantTjsonHelpersAllocatorFunctionHandleContentImpl_DONT_USE \
+		    _variant_data_for_tjson_helpers_allocator_function_handle_content_data_member; \
+	} AssertTypeImplForTjsonHelpersAllocatorFunctionHandleContentImpl_1_DONT_USE_; \
 	typedef struct { \
-		_AnonymousUnionForVariantAllocatorFunctionHandleContentImpl_DONT_USE \
-		    _variant_data_for_allocator_function_handle_content_data_member; \
-		AllocatorFunctionHandleType _variant_tag_for_allocator_function_handle_content_tag_member; \
-	} AssertTypeImplForAllocatorFunctionHandleContentImpl_2_DONT_USE_; \
-	static_assert(sizeof(AssertTypeImplForAllocatorFunctionHandleContentImpl_1_DONT_USE_) <= \
-	                  sizeof(AssertTypeImplForAllocatorFunctionHandleContentImpl_2_DONT_USE_), \
-	              "Size for variant AllocatorFunctionHandleContent not smaller as the inverted " \
-	              "order, current order: tag is first"); \
+		_AnonymousUnionForVariantTjsonHelpersAllocatorFunctionHandleContentImpl_DONT_USE \
+		    _variant_data_for_tjson_helpers_allocator_function_handle_content_data_member; \
+		TjsonHelpersAllocatorFunctionHandleType \
+		    _variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member; \
+	} AssertTypeImplForTjsonHelpersAllocatorFunctionHandleContentImpl_2_DONT_USE_; \
+	static_assert( \
+	    sizeof(AssertTypeImplForTjsonHelpersAllocatorFunctionHandleContentImpl_1_DONT_USE_) <= \
+	        sizeof(AssertTypeImplForTjsonHelpersAllocatorFunctionHandleContentImpl_2_DONT_USE_), \
+	    "Size for variant TjsonHelpersAllocatorFunctionHandleContent not smaller as the inverted " \
+	    "order, current order: tag is first"); \
 \
 	JSON_IMPL_VARIANTS_NODISCARD JSON_IMPL_VARIANTS_MAYBE_UNUSED static inline tstr_static \
-	_impl_get_state_string_for_variant_allocator_function_handle_content( \
-	    AllocatorFunctionHandleType const enum_value) { \
+	_impl_get_state_string_for_variant_tjson_helpers_allocator_function_handle_content( \
+	    TjsonHelpersAllocatorFunctionHandleType const enum_value) { \
 		_Pragma("GCC diagnostic push") \
 		    _Pragma("GCC diagnostic ignored \"-Wswitch-bool\"") /* FOR GCC */ \
 		    switch(enum_value) { \
-		_Pragma("GCC diagnostic pop") case AllocatorFunctionHandleTypeFailAlways: { \
+		_Pragma("GCC diagnostic pop") case TjsonHelpersAllocatorFunctionHandleTypeFailAlways: { \
 			return TSTR_STATIC_LIT("fail_always"); \
 		} \
-		case AllocatorFunctionHandleTypeFailAfter: { \
+		case TjsonHelpersAllocatorFunctionHandleTypeFailAfter: { \
 			return TSTR_STATIC_LIT("fail_after"); \
 		} \
-		case AllocatorFunctionHandleTypeFailNever: { \
+		case TjsonHelpersAllocatorFunctionHandleTypeFailNever: { \
 			return TSTR_STATIC_LIT("fail_never"); \
 		} \
 		default: { \
@@ -3076,408 +3081,430 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	} \
 \
 	JSON_IMPL_VARIANTS_NODISCARD \
-	JSON_IMPL_VARIANTS_MAYBE_UNUSED static inline AllocatorFunctionHandleType \
-	get_current_tag_type_for_allocator_function_handle_content( \
-	    AllocatorFunctionHandleContent const variant_entry) { \
-		return variant_entry._variant_tag_for_allocator_function_handle_content_tag_member; \
+	JSON_IMPL_VARIANTS_MAYBE_UNUSED static inline TjsonHelpersAllocatorFunctionHandleType \
+	get_current_tag_type_for_tjson_helpers_allocator_function_handle_content( \
+	    TjsonHelpersAllocatorFunctionHandleContent const variant_entry) { \
+		return variant_entry \
+		    ._variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member; \
 	} \
 \
 	JSON_IMPL_VARIANTS_NODISCARD JSON_IMPL_VARIANTS_MAYBE_UNUSED static inline tstr_static \
-	get_current_tag_name_for_allocator_function_handle_content( \
-	    AllocatorFunctionHandleContent const variant_entry) { \
-		return _impl_get_state_string_for_variant_allocator_function_handle_content( \
-		    variant_entry._variant_tag_for_allocator_function_handle_content_tag_member); \
+	get_current_tag_name_for_tjson_helpers_allocator_function_handle_content( \
+	    TjsonHelpersAllocatorFunctionHandleContent const variant_entry) { \
+		return _impl_get_state_string_for_variant_tjson_helpers_allocator_function_handle_content( \
+		    variant_entry \
+		        ._variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member); \
 	} \
 \
 	JSON_IMPL_VARIANTS_NODISCARD \
-	JSON_IMPL_VARIANTS_MAYBE_UNUSED static inline AllocatorFunctionHandleContent \
-	new_allocator_function_handle_content_fail_always(void) { \
-		return (AllocatorFunctionHandleContent){ \
-		    ._variant_tag_for_allocator_function_handle_content_tag_member = \
-		        AllocatorFunctionHandleTypeFailAlways, \
-		    ._variant_data_for_allocator_function_handle_content_data_member = \
-		        (_AnonymousUnionForVariantAllocatorFunctionHandleContentImpl_DONT_USE){}}; \
+	JSON_IMPL_VARIANTS_MAYBE_UNUSED static inline TjsonHelpersAllocatorFunctionHandleContent \
+	new_tjson_helpers_allocator_function_handle_content_fail_always(void) { \
+		return (TjsonHelpersAllocatorFunctionHandleContent){ \
+		    ._variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member = \
+		        TjsonHelpersAllocatorFunctionHandleTypeFailAlways, \
+		    ._variant_data_for_tjson_helpers_allocator_function_handle_content_data_member = \
+		        (_AnonymousUnionForVariantTjsonHelpersAllocatorFunctionHandleContentImpl_DONT_USE){}}; \
 	} \
 \
 	JSON_IMPL_VARIANTS_NODISCARD \
-	JSON_IMPL_VARIANTS_MAYBE_UNUSED static inline AllocatorFunctionHandleContent \
-	new_allocator_function_handle_content_fail_after(size_t const count) { \
-		return (AllocatorFunctionHandleContent){ \
-		    ._variant_tag_for_allocator_function_handle_content_tag_member = \
-		        AllocatorFunctionHandleTypeFailAfter, \
-		    ._variant_data_for_allocator_function_handle_content_data_member = \
-		        (_AnonymousUnionForVariantAllocatorFunctionHandleContentImpl_DONT_USE){ \
+	JSON_IMPL_VARIANTS_MAYBE_UNUSED static inline TjsonHelpersAllocatorFunctionHandleContent \
+	new_tjson_helpers_allocator_function_handle_content_fail_after(size_t const count) { \
+		return (TjsonHelpersAllocatorFunctionHandleContent){ \
+		    ._variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member = \
+		        TjsonHelpersAllocatorFunctionHandleTypeFailAfter, \
+		    ._variant_data_for_tjson_helpers_allocator_function_handle_content_data_member = \
+		        (_AnonymousUnionForVariantTjsonHelpersAllocatorFunctionHandleContentImpl_DONT_USE){ \
 		            .fail_after = \
-		                (_variant_impl_unnamed_struct_for_variant_allocator_function_handle_content_id_2_name_fail_after_impl_){ \
+		                (_variant_impl_unnamed_struct_for_variant_tjson_helpers_allocator_function_handle_content_id_2_name_fail_after_impl_){ \
 		                    .count = count}}}; \
 	} \
 \
 	JSON_IMPL_VARIANTS_NODISCARD \
-	JSON_IMPL_VARIANTS_MAYBE_UNUSED static inline _variant_impl_unnamed_struct_for_variant_allocator_function_handle_content_id_2_name_fail_after_impl_ \
-	allocator_function_handle_content_get_as_fail_after( \
-	    AllocatorFunctionHandleContent const variant_entry) { \
-		VARIANT_ALLOCATOR_FUNCTION_HANDLE_CONTENT_STATE_ASSERT( \
-		    variant_entry._variant_tag_for_allocator_function_handle_content_tag_member, \
-		    AllocatorFunctionHandleTypeFailAfter); \
-		return variant_entry._variant_data_for_allocator_function_handle_content_data_member \
+	JSON_IMPL_VARIANTS_MAYBE_UNUSED static inline _variant_impl_unnamed_struct_for_variant_tjson_helpers_allocator_function_handle_content_id_2_name_fail_after_impl_ \
+	tjson_helpers_allocator_function_handle_content_get_as_fail_after( \
+	    TjsonHelpersAllocatorFunctionHandleContent const variant_entry) { \
+		VARIANT_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_STATE_ASSERT( \
+		    variant_entry \
+		        ._variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member, \
+		    TjsonHelpersAllocatorFunctionHandleTypeFailAfter); \
+		return variant_entry \
+		    ._variant_data_for_tjson_helpers_allocator_function_handle_content_data_member \
 		    .fail_after; \
 	} \
 \
 	JSON_IMPL_VARIANTS_NODISCARD \
-	JSON_IMPL_VARIANTS_MAYBE_UNUSED static inline _variant_impl_unnamed_struct_for_variant_allocator_function_handle_content_id_2_name_fail_after_impl_* \
-	allocator_function_handle_content_get_as_fail_after_mut_ref( \
-	    AllocatorFunctionHandleContent* const variant_entry) { \
-		VARIANT_ALLOCATOR_FUNCTION_HANDLE_CONTENT_STATE_ASSERT( \
-		    variant_entry->_variant_tag_for_allocator_function_handle_content_tag_member, \
-		    AllocatorFunctionHandleTypeFailAfter); \
-		return &(variant_entry->_variant_data_for_allocator_function_handle_content_data_member \
-		             .fail_after); \
+	JSON_IMPL_VARIANTS_MAYBE_UNUSED static inline _variant_impl_unnamed_struct_for_variant_tjson_helpers_allocator_function_handle_content_id_2_name_fail_after_impl_* \
+	tjson_helpers_allocator_function_handle_content_get_as_fail_after_mut_ref( \
+	    TjsonHelpersAllocatorFunctionHandleContent* const variant_entry) { \
+		VARIANT_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_STATE_ASSERT( \
+		    variant_entry \
+		        ->_variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member, \
+		    TjsonHelpersAllocatorFunctionHandleTypeFailAfter); \
+		return &( \
+		    variant_entry \
+		        ->_variant_data_for_tjson_helpers_allocator_function_handle_content_data_member \
+		        .fail_after); \
 	} \
 \
 	JSON_IMPL_VARIANTS_NODISCARD \
-	JSON_IMPL_VARIANTS_MAYBE_UNUSED static inline const _variant_impl_unnamed_struct_for_variant_allocator_function_handle_content_id_2_name_fail_after_impl_* \
-	allocator_function_handle_content_get_as_fail_after_const_ref( \
-	    const AllocatorFunctionHandleContent* const variant_entry) { \
-		VARIANT_ALLOCATOR_FUNCTION_HANDLE_CONTENT_STATE_ASSERT( \
-		    variant_entry->_variant_tag_for_allocator_function_handle_content_tag_member, \
-		    AllocatorFunctionHandleTypeFailAfter); \
-		return &(variant_entry->_variant_data_for_allocator_function_handle_content_data_member \
-		             .fail_after); \
+	JSON_IMPL_VARIANTS_MAYBE_UNUSED static inline const _variant_impl_unnamed_struct_for_variant_tjson_helpers_allocator_function_handle_content_id_2_name_fail_after_impl_* \
+	tjson_helpers_allocator_function_handle_content_get_as_fail_after_const_ref( \
+	    const TjsonHelpersAllocatorFunctionHandleContent* const variant_entry) { \
+		VARIANT_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_STATE_ASSERT( \
+		    variant_entry \
+		        ->_variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member, \
+		    TjsonHelpersAllocatorFunctionHandleTypeFailAfter); \
+		return &( \
+		    variant_entry \
+		        ->_variant_data_for_tjson_helpers_allocator_function_handle_content_data_member \
+		        .fail_after); \
 	} \
 \
 	JSON_IMPL_VARIANTS_NODISCARD \
-	JSON_IMPL_VARIANTS_MAYBE_UNUSED static inline AllocatorFunctionHandleContent \
-	new_allocator_function_handle_content_fail_never(void) { \
-		return (AllocatorFunctionHandleContent){ \
-		    ._variant_tag_for_allocator_function_handle_content_tag_member = \
-		        AllocatorFunctionHandleTypeFailNever, \
-		    ._variant_data_for_allocator_function_handle_content_data_member = \
-		        (_AnonymousUnionForVariantAllocatorFunctionHandleContentImpl_DONT_USE){}}; \
+	JSON_IMPL_VARIANTS_MAYBE_UNUSED static inline TjsonHelpersAllocatorFunctionHandleContent \
+	new_tjson_helpers_allocator_function_handle_content_fail_never(void) { \
+		return (TjsonHelpersAllocatorFunctionHandleContent){ \
+		    ._variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member = \
+		        TjsonHelpersAllocatorFunctionHandleTypeFailNever, \
+		    ._variant_data_for_tjson_helpers_allocator_function_handle_content_data_member = \
+		        (_AnonymousUnionForVariantTjsonHelpersAllocatorFunctionHandleContentImpl_DONT_USE){}}; \
 	} \
 \
-	_Pragma("GCC poison _impl_get_state_string_for_variant_allocator_function_handle_content") \
+	_Pragma("GCC poison " \
+	        "_impl_get_state_string_for_variant_tjson_helpers_allocator_function_handle_content") \
 	    __INTERNAL_VARIANT_DECLARATION_END_IMPL_()
 
-#define GENERATE_VARIANT_ALL_ALLOCATOR_FUNCTION_HANDLE_CONTENT() \
-	GENERATE_VARIANT_ENUM_ALLOCATOR_FUNCTION_HANDLE_CONTENT() \
-	GENERATE_VARIANT_CORE_ALLOCATOR_FUNCTION_HANDLE_CONTENT()
+#define GENERATE_VARIANT_ALL_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT() \
+	GENERATE_VARIANT_ENUM_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT() \
+	GENERATE_VARIANT_CORE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT()
 
-#define IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_ALWAYS(variant_entry) \
-	if((variant_entry)._variant_tag_for_allocator_function_handle_content_tag_member == \
-	   AllocatorFunctionHandleTypeFailAlways)
+#define IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_ALWAYS(variant_entry) \
+	if((variant_entry) \
+	       ._variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member == \
+	   TjsonHelpersAllocatorFunctionHandleTypeFailAlways)
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_MACRO_HELPER_IMPL_( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_MACRO_HELPER_IMPL_( \
     _1, _2, NAME, ...) \
 	NAME
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_1( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_1( \
     variant_entry) \
-	__INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_2( \
+	__INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_2( \
 	    variant_entry, fail_after)
 
-#define IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST(...) \
-	__INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_MACRO_HELPER_IMPL_( \
+#define IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST(...) \
+	__INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_MACRO_HELPER_IMPL_( \
 	    __VA_ARGS__, \
-	    __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_2, \
-	    __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_1)( \
+	    __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_2, \
+	    __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_1)( \
 	    __VA_ARGS__)
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_2( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_2( \
     variant_entry, var_name) \
-	if((variant_entry)._variant_tag_for_allocator_function_handle_content_tag_member == \
-	   AllocatorFunctionHandleTypeFailAfter) \
+	if((variant_entry) \
+	       ._variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member == \
+	   TjsonHelpersAllocatorFunctionHandleTypeFailAfter) \
 		for(bool \
-		        _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+		        _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 		            true; \
-		    _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl; \
-		    _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+		    _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl; \
+		    _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 		        false) \
-			for(_variant_impl_unnamed_struct_for_variant_allocator_function_handle_content_id_2_name_fail_after_impl_ const \
+			for(_variant_impl_unnamed_struct_for_variant_tjson_helpers_allocator_function_handle_content_id_2_name_fail_after_impl_ const \
 			        var_name = \
 			            ((variant_entry) \
-			                 ._variant_data_for_allocator_function_handle_content_data_member \
+			                 ._variant_data_for_tjson_helpers_allocator_function_handle_content_data_member \
 			                 .fail_after); \
-			    _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl; \
-			    _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+			    _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl; \
+			    _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 			        false)
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_MACRO_HELPER_IMPL_( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_MACRO_HELPER_IMPL_( \
     _1, _2, NAME, ...) \
 	NAME
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_1( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_1( \
     variant_entry) \
-	__INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_2( \
+	__INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_2( \
 	    variant_entry, fail_after)
 
-#define IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT(...) \
-	__INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_MACRO_HELPER_IMPL_( \
+#define IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT(...) \
+	__INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_MACRO_HELPER_IMPL_( \
 	    __VA_ARGS__, \
-	    __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_2, \
-	    __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_1)( \
+	    __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_2, \
+	    __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_1)( \
 	    __VA_ARGS__)
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_2( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_2( \
     variant_entry, var_name) \
-	if((variant_entry)._variant_tag_for_allocator_function_handle_content_tag_member == \
-	   AllocatorFunctionHandleTypeFailAfter) \
+	if((variant_entry) \
+	       ._variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member == \
+	   TjsonHelpersAllocatorFunctionHandleTypeFailAfter) \
 		for(bool \
-		        _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+		        _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 		            true; \
-		    _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl; \
-		    _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+		    _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl; \
+		    _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 		        false) \
-			for(_variant_impl_unnamed_struct_for_variant_allocator_function_handle_content_id_2_name_fail_after_impl_ \
+			for(_variant_impl_unnamed_struct_for_variant_tjson_helpers_allocator_function_handle_content_id_2_name_fail_after_impl_ \
 			        var_name = \
 			            ((variant_entry) \
-			                 ._variant_data_for_allocator_function_handle_content_data_member \
+			                 ._variant_data_for_tjson_helpers_allocator_function_handle_content_data_member \
 			                 .fail_after); \
-			    _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl; \
-			    _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+			    _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl; \
+			    _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 			        false)
 
-#define IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_IGN(variant_entry) \
-	if((variant_entry)._variant_tag_for_allocator_function_handle_content_tag_member == \
-	   AllocatorFunctionHandleTypeFailAfter)
+#define IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_IGN(variant_entry) \
+	if((variant_entry) \
+	       ._variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member == \
+	   TjsonHelpersAllocatorFunctionHandleTypeFailAfter)
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_MACRO_HELPER_IMPL_( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_MACRO_HELPER_IMPL_( \
     _1, _2, NAME, ...) \
 	NAME
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_1( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_1( \
     variant_entry) \
-	__INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_2( \
+	__INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_2( \
 	    variant_entry, fail_after)
 
-#define IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF(...) \
-	__INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_MACRO_HELPER_IMPL_( \
+#define IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF(...) \
+	__INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_MACRO_HELPER_IMPL_( \
 	    __VA_ARGS__, \
-	    __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_2, \
-	    __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_1)( \
+	    __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_2, \
+	    __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_1)( \
 	    __VA_ARGS__)
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_2( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_2( \
     variant_entry, var_name) \
-	if((variant_entry)->_variant_tag_for_allocator_function_handle_content_tag_member == \
-	   AllocatorFunctionHandleTypeFailAfter) \
+	if((variant_entry) \
+	       ->_variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member == \
+	   TjsonHelpersAllocatorFunctionHandleTypeFailAfter) \
 		for(bool \
-		        _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+		        _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 		            true; \
-		    _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl; \
-		    _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+		    _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl; \
+		    _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 		        false) \
-			for(const _variant_impl_unnamed_struct_for_variant_allocator_function_handle_content_id_2_name_fail_after_impl_* const \
-			        var_name = \
-			            &((variant_entry) \
-			                  ->_variant_data_for_allocator_function_handle_content_data_member \
-			                  .fail_after); \
-			    _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl; \
-			    _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+			for(const _variant_impl_unnamed_struct_for_variant_tjson_helpers_allocator_function_handle_content_id_2_name_fail_after_impl_* const \
+			        var_name = &( \
+			            (variant_entry) \
+			                ->_variant_data_for_tjson_helpers_allocator_function_handle_content_data_member \
+			                .fail_after); \
+			    _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl; \
+			    _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 			        false)
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_MACRO_HELPER_IMPL_( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_MACRO_HELPER_IMPL_( \
     _1, _2, NAME, ...) \
 	NAME
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_1( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_1( \
     variant_entry) \
-	__INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_2( \
+	__INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_2( \
 	    variant_entry, fail_after)
 
-#define IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF(...) \
-	__INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_MACRO_HELPER_IMPL_( \
+#define IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF(...) \
+	__INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_MACRO_HELPER_IMPL_( \
 	    __VA_ARGS__, \
-	    __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_2, \
-	    __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_1)( \
+	    __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_2, \
+	    __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_1)( \
 	    __VA_ARGS__)
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_2( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_2( \
     variant_entry, var_name) \
-	if((variant_entry)->_variant_tag_for_allocator_function_handle_content_tag_member == \
-	   AllocatorFunctionHandleTypeFailAfter) \
+	if((variant_entry) \
+	       ->_variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member == \
+	   TjsonHelpersAllocatorFunctionHandleTypeFailAfter) \
 		for(bool \
-		        _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+		        _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 		            true; \
-		    _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl; \
-		    _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+		    _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl; \
+		    _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 		        false) \
-			for(_variant_impl_unnamed_struct_for_variant_allocator_function_handle_content_id_2_name_fail_after_impl_* const \
-			        var_name = \
-			            &((variant_entry) \
-			                  ->_variant_data_for_allocator_function_handle_content_data_member \
-			                  .fail_after); \
-			    _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl; \
-			    _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+			for(_variant_impl_unnamed_struct_for_variant_tjson_helpers_allocator_function_handle_content_id_2_name_fail_after_impl_* const \
+			        var_name = &( \
+			            (variant_entry) \
+			                ->_variant_data_for_tjson_helpers_allocator_function_handle_content_data_member \
+			                .fail_after); \
+			    _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl; \
+			    _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 			        false)
 
-#define IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_NEVER(variant_entry) \
-	if((variant_entry)._variant_tag_for_allocator_function_handle_content_tag_member == \
-	   AllocatorFunctionHandleTypeFailNever)
+#define IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_NEVER(variant_entry) \
+	if((variant_entry) \
+	       ._variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member == \
+	   TjsonHelpersAllocatorFunctionHandleTypeFailNever)
 
-#define IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_NOT_FAIL_ALWAYS(variant_entry) \
-	if((variant_entry)._variant_tag_for_allocator_function_handle_content_tag_member != \
-	   AllocatorFunctionHandleTypeFailAlways)
+#define IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_NOT_FAIL_ALWAYS(variant_entry) \
+	if((variant_entry) \
+	       ._variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member != \
+	   TjsonHelpersAllocatorFunctionHandleTypeFailAlways)
 
-#define IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_NOT_FAIL_AFTER(variant_entry) \
-	if((variant_entry)._variant_tag_for_allocator_function_handle_content_tag_member != \
-	   AllocatorFunctionHandleTypeFailAfter)
+#define IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_NOT_FAIL_AFTER(variant_entry) \
+	if((variant_entry) \
+	       ._variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member != \
+	   TjsonHelpersAllocatorFunctionHandleTypeFailAfter)
 
-#define IF_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_NOT_FAIL_NEVER(variant_entry) \
-	if((variant_entry)._variant_tag_for_allocator_function_handle_content_tag_member != \
-	   AllocatorFunctionHandleTypeFailNever)
+#define IF_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_NOT_FAIL_NEVER(variant_entry) \
+	if((variant_entry) \
+	       ._variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member != \
+	   TjsonHelpersAllocatorFunctionHandleTypeFailNever)
 
-#define SWITCH_ALLOCATOR_FUNCTION_HANDLE_CONTENT(variant_entry) \
-	switch((variant_entry)._variant_tag_for_allocator_function_handle_content_tag_member)
+#define SWITCH_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT(variant_entry) \
+	switch((variant_entry) \
+	           ._variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member)
 
-#define CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_ALWAYS() \
-	case AllocatorFunctionHandleTypeFailAlways:
+#define CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_ALWAYS() \
+	case TjsonHelpersAllocatorFunctionHandleTypeFailAlways:
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_MACRO_HELPER_IMPL_( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_MACRO_HELPER_IMPL_( \
     _1, _2, NAME, ...) \
 	NAME
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_1( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_1( \
     variant_entry) \
-	__INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_2( \
+	__INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_2( \
 	    variant_entry, fail_after)
 
-#define CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST(...) \
-	__INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_MACRO_HELPER_IMPL_( \
+#define CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST(...) \
+	__INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_MACRO_HELPER_IMPL_( \
 	    __VA_ARGS__, \
-	    __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_2, \
-	    __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_1)( \
+	    __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_2, \
+	    __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_1)( \
 	    __VA_ARGS__)
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_2( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_IMPL_2( \
     variant_entry, var_name) \
-	case AllocatorFunctionHandleTypeFailAfter: \
+	case TjsonHelpersAllocatorFunctionHandleTypeFailAfter: \
 		for(bool \
-		        _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+		        _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 		            true; \
-		    _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl; \
-		    _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+		    _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl; \
+		    _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 		        false) \
-			for(_variant_impl_unnamed_struct_for_variant_allocator_function_handle_content_id_2_name_fail_after_impl_ const \
+			for(_variant_impl_unnamed_struct_for_variant_tjson_helpers_allocator_function_handle_content_id_2_name_fail_after_impl_ const \
 			        var_name = \
 			            ((variant_entry) \
-			                 ._variant_data_for_allocator_function_handle_content_data_member \
+			                 ._variant_data_for_tjson_helpers_allocator_function_handle_content_data_member \
 			                 .fail_after); \
-			    _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl; \
-			    _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+			    _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl; \
+			    _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 			        false)
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_MACRO_HELPER_IMPL_( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_MACRO_HELPER_IMPL_( \
     _1, _2, NAME, ...) \
 	NAME
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_1( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_1( \
     variant_entry) \
-	__INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_2( \
+	__INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_2( \
 	    variant_entry, fail_after)
 
-#define CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT(...) \
-	__INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_MACRO_HELPER_IMPL_( \
+#define CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT(...) \
+	__INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_MACRO_HELPER_IMPL_( \
 	    __VA_ARGS__, \
-	    __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_2, \
-	    __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_1)( \
+	    __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_2, \
+	    __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_1)( \
 	    __VA_ARGS__)
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_2( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_IMPL_2( \
     variant_entry, var_name) \
-	case AllocatorFunctionHandleTypeFailAfter: \
+	case TjsonHelpersAllocatorFunctionHandleTypeFailAfter: \
 		for(bool \
-		        _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+		        _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 		            true; \
-		    _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl; \
-		    _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+		    _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl; \
+		    _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 		        false) \
-			for(_variant_impl_unnamed_struct_for_variant_allocator_function_handle_content_id_2_name_fail_after_impl_ \
+			for(_variant_impl_unnamed_struct_for_variant_tjson_helpers_allocator_function_handle_content_id_2_name_fail_after_impl_ \
 			        var_name = \
 			            ((variant_entry) \
-			                 ._variant_data_for_allocator_function_handle_content_data_member \
+			                 ._variant_data_for_tjson_helpers_allocator_function_handle_content_data_member \
 			                 .fail_after); \
-			    _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl; \
-			    _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+			    _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl; \
+			    _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 			        false)
 
-#define CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_IGN() \
-	case AllocatorFunctionHandleTypeFailAfter:
+#define CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_IGN() \
+	case TjsonHelpersAllocatorFunctionHandleTypeFailAfter:
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_MACRO_HELPER_IMPL_( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_MACRO_HELPER_IMPL_( \
     _1, _2, NAME, ...) \
 	NAME
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_1( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_1( \
     variant_entry) \
-	__INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_2( \
+	__INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_2( \
 	    variant_entry, fail_after)
 
-#define CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF(...) \
-	__INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_MACRO_HELPER_IMPL_( \
+#define CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF(...) \
+	__INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_MACRO_HELPER_IMPL_( \
 	    __VA_ARGS__, \
-	    __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_2, \
-	    __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_1)( \
+	    __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_2, \
+	    __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_1)( \
 	    __VA_ARGS__)
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_2( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_CONST_REF_IMPL_2( \
     variant_entry, var_name) \
-	case AllocatorFunctionHandleTypeFailAfter: \
+	case TjsonHelpersAllocatorFunctionHandleTypeFailAfter: \
 		for(bool \
-		        _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+		        _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 		            true; \
-		    _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl; \
-		    _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+		    _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl; \
+		    _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 		        false) \
-			for(const _variant_impl_unnamed_struct_for_variant_allocator_function_handle_content_id_2_name_fail_after_impl_* const \
-			        var_name = \
-			            &((variant_entry) \
-			                  ->_variant_data_for_allocator_function_handle_content_data_member \
-			                  .fail_after); \
-			    _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl; \
-			    _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+			for(const _variant_impl_unnamed_struct_for_variant_tjson_helpers_allocator_function_handle_content_id_2_name_fail_after_impl_* const \
+			        var_name = &( \
+			            (variant_entry) \
+			                ->_variant_data_for_tjson_helpers_allocator_function_handle_content_data_member \
+			                .fail_after); \
+			    _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl; \
+			    _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 			        false)
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_MACRO_HELPER_IMPL_( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_MACRO_HELPER_IMPL_( \
     _1, _2, NAME, ...) \
 	NAME
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_1( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_1( \
     variant_entry) \
-	__INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_2( \
+	__INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_2( \
 	    variant_entry, fail_after)
 
-#define CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF(...) \
-	__INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_MACRO_HELPER_IMPL_( \
+#define CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF(...) \
+	__INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_MACRO_HELPER_IMPL_( \
 	    __VA_ARGS__, \
-	    __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_2, \
-	    __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_1)( \
+	    __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_2, \
+	    __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_1)( \
 	    __VA_ARGS__)
 
-#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_2( \
+#define __INTERNAL_HELPER_MACRO_DONT_USE_CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_AFTER_MUT_REF_IMPL_2( \
     variant_entry, var_name) \
-	case AllocatorFunctionHandleTypeFailAfter: \
+	case TjsonHelpersAllocatorFunctionHandleTypeFailAfter: \
 		for(bool \
-		        _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+		        _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 		            true; \
-		    _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl; \
-		    _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+		    _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl; \
+		    _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 		        false) \
-			for(_variant_impl_unnamed_struct_for_variant_allocator_function_handle_content_id_2_name_fail_after_impl_* const \
-			        var_name = \
-			            &((variant_entry) \
-			                  ->_variant_data_for_allocator_function_handle_content_data_member \
-			                  .fail_after); \
-			    _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl; \
-			    _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl = \
+			for(_variant_impl_unnamed_struct_for_variant_tjson_helpers_allocator_function_handle_content_id_2_name_fail_after_impl_* const \
+			        var_name = &( \
+			            (variant_entry) \
+			                ->_variant_data_for_tjson_helpers_allocator_function_handle_content_data_member \
+			                .fail_after); \
+			    _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl; \
+			    _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl = \
 			        false)
 
-#define CASE_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_NEVER() \
-	case AllocatorFunctionHandleTypeFailNever:
+#define CASE_TJSON_HELPERS_ALLOCATOR_FUNCTION_HANDLE_CONTENT_IS_FAIL_NEVER() \
+	case TjsonHelpersAllocatorFunctionHandleTypeFailNever:
 
 // TODO: maybe use different identifier names for implementations, so that this doesn't trigger a
 // poisoned identifier error: see
 //  https://github.com/Totto16/trc/commit/07901470b42f00e415f15d9985b524d2a5aa3b00
-#pragma GCC poison _variant_tag_for_allocator_function_handle_content_tag_member _variant_data_for_allocator_function_handle_content_data_member _for_macro_trick_for_if_expr_impl_once_variant_allocator_function_handle_content_variant_impl _for_macro_trick_for_case_expr_impl_once_variant_allocator_function_handle_content_variant_impl _variant_impl_unnamed_struct_for_variant_allocator_function_handle_content_id_2_name_fail_after_impl_ _AnonymousUnionForVariantAllocatorFunctionHandleContentImpl_DONT_USE AssertTypeImplForAllocatorFunctionHandleContentImpl_1_DONT_USE_ AssertTypeImplForAllocatorFunctionHandleContentImpl_2_DONT_USE_
+#pragma GCC poison _variant_tag_for_tjson_helpers_allocator_function_handle_content_tag_member _variant_data_for_tjson_helpers_allocator_function_handle_content_data_member _for_macro_trick_for_if_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl _for_macro_trick_for_case_expr_impl_once_variant_tjson_helpers_allocator_function_handle_content_variant_impl _variant_impl_unnamed_struct_for_variant_tjson_helpers_allocator_function_handle_content_id_2_name_fail_after_impl_ _AnonymousUnionForVariantTjsonHelpersAllocatorFunctionHandleContentImpl_DONT_USE AssertTypeImplForTjsonHelpersAllocatorFunctionHandleContentImpl_1_DONT_USE_ AssertTypeImplForTjsonHelpersAllocatorFunctionHandleContentImpl_2_DONT_USE_
 
 #ifdef __cplusplus
 __INTERNAL_VARIANT_DECLARATION_END_IMPL_()
