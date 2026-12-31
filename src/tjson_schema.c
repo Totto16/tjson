@@ -143,11 +143,11 @@ RC_DEFINE_TYPE(JsonSchemaOneOf)
 static JsonSchemaAddResult json_schema_to_string_make_def_impl(JsonObject* const object,
                                                                JsonSchemaState* const state) {
 
-	JsonDefId def_id = { .value = state->global_count };
+	JsonDefId def_id = {.value = state->global_count};
 
 	state->global_count++;
 
-	JsonDefEntry entry = { .object = object };
+	JsonDefEntry entry = {.object = object};
 
 	TmapInsertResult result =
 	    TMAP_INSERT(JsonDefEntryMapImpl, &(state->defs), def_id, entry, false);
@@ -206,7 +206,7 @@ json_schema_to_string_object_impl(const JsonSchemaObject* const object, // NOLIN
 
 			insert_result =
 			    json_object_add_entry_view(root, TSTR_VIEW_LIT("additionalProperties"),
-			                               new_json_value_boolean((JsonBoolean){ .value = false }));
+			                               new_json_value_boolean((JsonBoolean){.value = false}));
 
 			if(!tstr_static_is_null(insert_result)) {
 				return new_json_schema_add_result_error(insert_result);
@@ -326,7 +326,7 @@ json_schema_to_string_array_impl(const JsonSchemaArray* const array, // NOLINT(m
 
 			insert_result =
 			    json_object_add_entry_view(root, TSTR_VIEW_LIT("uniqueItems"),
-			                               new_json_value_boolean((JsonBoolean){ .value = true }));
+			                               new_json_value_boolean((JsonBoolean){.value = true}));
 
 			if(!tstr_static_is_null(insert_result)) {
 				return new_json_schema_add_result_error(insert_result);
@@ -383,7 +383,7 @@ json_schema_to_string_array_impl(const JsonSchemaArray* const array, // NOLINT(m
 
 			tstr_static insert_result = json_object_add_entry_view(
 			    root, TSTR_VIEW_LIT("minItems"),
-			    new_json_value_number((JsonNumber){ .value = (double)array_props.min_items }));
+			    new_json_value_number((JsonNumber){.value = (double)array_props.min_items}));
 
 			if(!tstr_static_is_null(insert_result)) {
 				return new_json_schema_add_result_error(insert_result);
@@ -394,7 +394,7 @@ json_schema_to_string_array_impl(const JsonSchemaArray* const array, // NOLINT(m
 
 			tstr_static insert_result = json_object_add_entry_view(
 			    root, TSTR_VIEW_LIT("maxItems"),
-			    new_json_value_number((JsonNumber){ .value = (double)array_props.max_items }));
+			    new_json_value_number((JsonNumber){.value = (double)array_props.max_items}));
 
 			if(!tstr_static_is_null(insert_result)) {
 				return new_json_schema_add_result_error(insert_result);
@@ -455,7 +455,7 @@ json_schema_to_string_string_impl(const JsonSchemaString* const string,
 
 			tstr_static insert_result = json_object_add_entry_view(
 			    root, TSTR_VIEW_LIT("minLength"),
-			    new_json_value_number((JsonNumber){ .value = (double)string_props.min_length }));
+			    new_json_value_number((JsonNumber){.value = (double)string_props.min_length}));
 
 			if(!tstr_static_is_null(insert_result)) {
 				return new_json_schema_add_result_error(insert_result);
@@ -466,7 +466,7 @@ json_schema_to_string_string_impl(const JsonSchemaString* const string,
 
 			tstr_static insert_result = json_object_add_entry_view(
 			    root, TSTR_VIEW_LIT("maxLength"),
-			    new_json_value_number((JsonNumber){ .value = (double)string_props.max_length }));
+			    new_json_value_number((JsonNumber){.value = (double)string_props.max_length}));
 
 			if(!tstr_static_is_null(insert_result)) {
 				return new_json_schema_add_result_error(insert_result);
@@ -689,8 +689,8 @@ static void free_json_schema_state(JsonSchemaState* const state) {
 TJSON_NODISCARD tstr json_schema_to_string(const JsonSchema* const schema) {
 
 	JsonSchemaState state = {
-		.global_count = 0,
-		.defs = TMAP_EMPTY(JsonDefEntryMapImpl),
+	    .global_count = 0,
+	    .defs = TMAP_EMPTY(JsonDefEntryMapImpl),
 	};
 
 	const JsonSchemaAddResult root_res = json_schema_to_string_impl(schema, &state);
@@ -871,7 +871,7 @@ TJSON_NODISCARD tstr_static json_schema_object_add_entry_moved(
     const bool required) {
 	const tstr key_normal = *TJSON_GET_MOVED_VALUE(key);
 
-	const JsonObjectEntrySchema entry = { .schema = value, .required = required };
+	const JsonObjectEntrySchema entry = {.schema = value, .required = required};
 
 	tstr_static result = json_schema_object_add_entry_impl(json_schema_object, key_normal, entry);
 
@@ -893,7 +893,7 @@ json_schema_object_add_entry_dup(JsonSchemaObject* const json_schema_object, con
                                  const JsonSchema value, const bool required) {
 	tstr key_dup = tstr_dup(key);
 
-	const JsonObjectEntrySchema entry = { .schema = value, .required = required };
+	const JsonObjectEntrySchema entry = {.schema = value, .required = required};
 
 	tstr_static result = json_schema_object_add_entry_impl(json_schema_object, key_dup, entry);
 
@@ -914,9 +914,9 @@ void free_json_schema_object(JsonSchemaObject* const json_schema_object) {
 static JsonSchemaArrayProperties empty_array_props_impl(void) {
 
 	const JsonSchemaArrayProperties props = {
-		.flags = JsonSchemaArrayPropertiesFlagsNone,
-		.max_items = 0,
-		.min_items = 0,
+	    .flags = JsonSchemaArrayPropertiesFlagsNone,
+	    .max_items = 0,
+	    .min_items = 0,
 	};
 
 	return props;
@@ -985,10 +985,10 @@ void free_json_schema_array(JsonSchemaArray* const json_schema_arr) {
 static JsonSchemaStringProperties empty_string_props_impl(void) {
 
 	const JsonSchemaStringProperties props = {
-		.flags = JsonSchemaStringPropertiesFlagsNone,
-		.min_length = 0,
-		.max_length = 0,
-		.pattern = NULL,
+	    .flags = JsonSchemaStringPropertiesFlagsNone,
+	    .min_length = 0,
+	    .max_length = 0,
+	    .pattern = NULL,
 	};
 
 	return props;
@@ -1081,14 +1081,14 @@ TJSON_NODISCARD JsonSchemaRegexResult json_schema_regex_get_tstr_moved(TJSON_MOV
 	tstr str_normal = *TJSON_GET_MOVED_VALUE(str);
 	*TJSON_GET_MOVED_VALUE(str) = tstr_null();
 
-	SimpleRegexResult result = simple_regex_compile(&str_normal);
+	TjsonHelpersSimpleRegexResult result = simple_regex_compile(&str_normal);
 
-	IF_SIMPLE_REGEX_RESULT_IS_ERROR_CONST(result) {
+	IF_TJSON_HELPERS_SIMPLE_REGEX_RESULT_IS_ERROR_CONST(result) {
 		tstr_free(&str_normal);
-		return new_json_schema_regex_result_error((JsonSchemaRegexError){ .err = error });
+		return new_json_schema_regex_result_error((JsonSchemaRegexError){.err = error});
 	}
 
-	const SimpleRegex regex = simple_regex_result_get_as_ok(result);
+	const SimpleRegex regex = tjson_helpers_simple_regex_result_get_as_ok(result);
 
 	JsonSchemaRegex* const json_schema_regex =
 	    RC_ALLOC(JsonSchemaRegex, json_schema_regex_destroy_impl);
@@ -1096,7 +1096,7 @@ TJSON_NODISCARD JsonSchemaRegexResult json_schema_regex_get_tstr_moved(TJSON_MOV
 	if(json_schema_regex == NULL) {
 		tstr_free(&str_normal);
 		return new_json_schema_regex_result_error(
-		    (JsonSchemaRegexError){ .err = TSTR_LIT("allocation error") });
+		    (JsonSchemaRegexError){.err = TSTR_LIT("allocation error")});
 	}
 
 	json_schema_regex->regex = regex;
@@ -1283,7 +1283,7 @@ typedef struct __attribute__((packed)) {
 	bool value;
 } MonoState;
 
-#define MONOSTATE_VALUE() ((MonoState){ .value = true })
+#define MONOSTATE_VALUE() ((MonoState){.value = true})
 
 /* NOLINTBEGIN(misc-use-internal-linkage,totto-function-passing-type,totto-const-correctness-c,clang-analyzer-unix.Malloc)
  */
@@ -1407,7 +1407,7 @@ NODISCARD static tstr json_schema_validate_object_schema_data_impl( // NOLINT(mi
 			if(schema_entry->required) {
 				// add this to found required entries
 
-				const JsonObjectSchemaCheckRequiredId required_key = { .schema_ptr = schema_entry };
+				const JsonObjectSchemaCheckRequiredId required_key = {.schema_ptr = schema_entry};
 
 				TmapInsertResult insert_result =
 				    TMAP_INSERT(JsonObjectSchemaCheckRequiredMapImpl, &required_map, required_key,
@@ -1456,7 +1456,7 @@ NODISCARD static tstr json_schema_validate_object_schema_data_impl( // NOLINT(mi
 					    "ERROR: JsonObject implementation error: get at known good entry failed");
 				}
 
-				const JsonObjectSchemaCheckRequiredId required_key = { .schema_ptr = schema_entry };
+				const JsonObjectSchemaCheckRequiredId required_key = {.schema_ptr = schema_entry};
 
 				// check if we have encountered it
 				const MonoState* const required_entry =

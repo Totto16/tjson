@@ -134,11 +134,12 @@ std::ostream& operator<<(std::ostream& os, const JsonParseResult& parse_result);
 
 std::ostream& operator<<(std::ostream& os, JsonParseResultType result_type);
 
-[[nodiscard]] bool operator==(const Utf8DataResult& result, Utf8DataResultType result_type);
+[[nodiscard]] bool operator==(const TjsonHelpersUtf8DataResult& result,
+                              TjsonHelpersUtf8DataResultType result_type);
 
-std::ostream& operator<<(std::ostream& os, const Utf8DataResult& utf8_data_result);
+std::ostream& operator<<(std::ostream& os, const TjsonHelpersUtf8DataResult& utf8_data_result);
 
-std::ostream& operator<<(std::ostream& os, Utf8DataResultType result_type);
+std::ostream& operator<<(std::ostream& os, TjsonHelpersUtf8DataResultType result_type);
 
 namespace json {
 

@@ -1,6 +1,6 @@
 [
     {
-        "name": "FuseState",
+        "name": "TjsonHelpersTestsFuseState",
         "member": [
             {
                 "name": "Uninitialized",
@@ -25,7 +25,7 @@
             }
         ],
         "enum": {
-            "name": "FuseStateType",
+            "name": "TjsonHelpersTestsFuseStateType",
             "underlyingType": "u8"
         },
         "options": {
@@ -35,7 +35,7 @@
         }
     },
     {
-        "name": "FuseCreateResult",
+        "name": "TjsonHelpersTestsFuseCreateResult",
         "member": [
             {
                 "name": "Ok",
@@ -58,7 +58,7 @@
             }
         ],
         "enum": {
-            "name": "FuseCreateResultType",
+            "name": "TjsonHelpersTestsFuseCreateResultType",
             "underlyingType": "bool"
         },
         "options": {

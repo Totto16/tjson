@@ -146,9 +146,25 @@ else
         install_dir: 'generated',
     )
 
+    json_impl_variants_generated_tgt = custom_target(
+        'json_impl_variants',
+        command: [
+            c_variant_generator,
+            '-o',
+            '@OUTPUT@',
+            '-i',
+            '@INPUT@',
+        ],
+        input: [meson.project_source_root() / 'src' / '_impl' / 'helper.variants.def.json'],
+        output: ['json_impl_variants.h'],
+        build_subdir: 'generated' / 'json' / 'impl' / 'variants',
+        install: true,
+        install_dir: 'generated',
+    )
+
     json_variants_dep = declare_dependency(
         version: meson.project_version(),
-        sources: [json_variants_generated_tgt],
+        sources: [json_variants_generated_tgt,json_impl_variants_generated_tgt],
         compile_args: ['-D_TJSON_USE_VARIANT_IMPL=1'],
     )
 
@@ -156,6 +172,7 @@ else
     json_generated_sources = alias_target(
         'json_generated_sources',
         json_variants_generated_tgt,
+        json_impl_variants_generated_tgt,
     )
 
 

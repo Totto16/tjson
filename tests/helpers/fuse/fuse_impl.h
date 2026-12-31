@@ -14,10 +14,10 @@ extern "C" {
 
 typedef struct FUSEHandleImpl FUSEHandle;
 
-GENERATE_VARIANT_ALL_FUSE_CREATE_RESULT()
+GENERATE_VARIANT_ALL_TJSON_HELPERS_TESTS_FUSE_CREATE_RESULT()
 
-[[nodiscard]] FuseCreateResult create_new_fuse_file(char* dir, FuseFile* files, size_t file_amount,
-                                                    bool debug);
+[[nodiscard]] TjsonHelpersTestsFuseCreateResult
+create_new_fuse_file(char* dir, FuseFile* files, size_t file_amount, bool debug);
 
 [[nodiscard]] int clear_fuse_file(FUSEHandle* handle);
 

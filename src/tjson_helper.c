@@ -41,7 +41,7 @@ TJSON_NODISCARD JsonPath* json_path_get_root(void) {
 		return NULL;
 	}
 
-	*path = (JsonPath){ .segments = TVEC_EMPTY(JsonPathSegment) };
+	*path = (JsonPath){.segments = TVEC_EMPTY(JsonPathSegment)};
 
 	return path;
 }
@@ -65,14 +65,14 @@ json_path_segment_object_key_eq(const JsonPathSegmentObjectKey* const object_key
 TJSON_NODISCARD static JsonPathSegmentObjectKey
 json_path_get_object_key_from_tstr_view(tstr_view view, bool* return_ok) {
 
-	const Utf8DataResult result = get_utf8_string(view);
+	const TjsonHelpersUtf8DataResult result = get_utf8_string(view);
 
-	IF_UTF8_DATA_RESULT_IS_ERROR_IGN(result) {
+	IF_TJSON_HELPERS_UTF8_DATA_RESULT_IS_ERROR_IGN(result) {
 		*return_ok = false;
-		return (JsonPathSegmentObjectKey){ .value = TVEC_EMPTY(Utf8Codepoint) };
+		return (JsonPathSegmentObjectKey){.value = TVEC_EMPTY(Utf8Codepoint)};
 	}
 
-	const Utf8Data data = utf8_data_result_get_as_ok(result);
+	const Utf8Data data = tjson_helpers_utf8_data_result_get_as_ok(result);
 
 #undef FREE_AT_END
 #define FREE_AT_END() \
@@ -81,7 +81,7 @@ json_path_get_object_key_from_tstr_view(tstr_view view, bool* return_ok) {
 		free_json_path_segment_object_key(&object_key); \
 	} while(false)
 
-	JsonPathSegmentObjectKey object_key = { .value = TVEC_EMPTY(Utf8Codepoint) };
+	JsonPathSegmentObjectKey object_key = {.value = TVEC_EMPTY(Utf8Codepoint)};
 
 	for(size_t i = 0; i < data.size; ++i) {
 		const Utf8Codepoint codepoint = data.data[i];
@@ -91,7 +91,7 @@ json_path_get_object_key_from_tstr_view(tstr_view view, bool* return_ok) {
 		if(add_result != TvecResultOk) {
 			FREE_AT_END();
 			*return_ok = false;
-			return (JsonPathSegmentObjectKey){ .value = TVEC_EMPTY(Utf8Codepoint) };
+			return (JsonPathSegmentObjectKey){.value = TVEC_EMPTY(Utf8Codepoint)};
 		}
 	}
 
@@ -165,7 +165,7 @@ TJSON_NODISCARD JsonPathSegmentRef* json_path_get_last_segment(const JsonPath* p
 		return NULL;
 	}
 
-	*ref = (JsonPathSegmentRef){ .segment = last_segment };
+	*ref = (JsonPathSegmentRef){.segment = last_segment};
 
 	return ref;
 }
@@ -516,7 +516,7 @@ TJSON_NODISCARD tstr json_path_to_str_advanced(const JsonPath* path,
 }
 
 TJSON_NODISCARD tstr json_path_to_str(const JsonPath* path) {
-	return json_path_to_str_advanced(path, (JsonPathStringOptions){ .compact = true });
+	return json_path_to_str_advanced(path, (JsonPathStringOptions){.compact = true});
 }
 
 TJSON_NODISCARD tstr json_iterate_error_to_str_advanced(const JsonIterateError* error,
@@ -542,7 +542,7 @@ TJSON_NODISCARD tstr json_iterate_error_to_str_advanced(const JsonIterateError* 
 }
 
 TJSON_NODISCARD tstr json_iterate_error_to_str(const JsonIterateError* error) {
-	return json_iterate_error_to_str_advanced(error, (JsonPathStringOptions){ .compact = true });
+	return json_iterate_error_to_str_advanced(error, (JsonPathStringOptions){.compact = true});
 }
 
 static void free_json_path_segment(JsonPathSegment segment) {
@@ -728,7 +728,7 @@ TJSON_NODISCARD static JsonIterateResult json_value_iterate_impl( // NOLINT(misc
 					    json_iterate_result_get_as_ok(recursive_result);
 
 					JsonIterateValue obj_entry = new_json_iterate_value_object_entry(
-					    (JsonIterateObjectEntry){ .key = &key_tstr, .value = recursive_handle });
+					    (JsonIterateObjectEntry){.key = &key_tstr, .value = recursive_handle});
 
 					JsonIterateResult entry_result =
 					    iterate_callback(json_path, obj_handle, obj_entry, userdata);
@@ -880,7 +880,7 @@ TJSON_NODISCARD static JsonIterateResult json_value_iterate_impl( // NOLINT(misc
 				    json_iterate_result_get_as_ok(recursive_result);
 
 				JsonIterateValue arr_entry = new_json_iterate_value_array_push(
-				    (JsonIterateArrayEntry){ .value = recursive_handle });
+				    (JsonIterateArrayEntry){.value = recursive_handle});
 
 				JsonIterateResult entry_result =
 				    iterate_callback(json_path, arr_handle, arr_entry, userdata);

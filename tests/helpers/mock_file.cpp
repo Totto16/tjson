@@ -18,10 +18,10 @@ TempDir::TempDir() {
 	char* dir_name = mkdtemp(temp_template);
 
 	if(dir_name == NULL) {
-		throw std::runtime_error{ std::string{ "mkdtemp failed: " } + strerror(errno) };
+		throw std::runtime_error{std::string{"mkdtemp failed: "} + strerror(errno)};
 	}
 
-	this->m_dir = std::make_unique<std::string>(std::string{ dir_name });
+	this->m_dir = std::make_unique<std::string>(std::string{dir_name});
 }
 
 [[nodiscard]] const std::string& TempDir::dir() const {
@@ -36,12 +36,12 @@ TempDir::~TempDir() noexcept(false) {
 	const auto res = rmdir(this->m_dir->c_str());
 
 	if(res != 0) {
-		throw std::runtime_error{ std::string{ "rmdir failed: " } + strerror(errno) };
+		throw std::runtime_error{std::string{"rmdir failed: "} + strerror(errno)};
 	}
 	this->m_dir = nullptr;
 }
 
-TempDir::TempDir(TempDir&& other) noexcept : m_dir{ std::move(other.m_dir) } {
+TempDir::TempDir(TempDir&& other) noexcept : m_dir{std::move(other.m_dir)} {
 	other.m_dir = nullptr;
 }
 
@@ -59,7 +59,7 @@ MockFile::MockFile() : m_temp_dir{} {}
 	return this->m_temp_dir.dir();
 }
 
-MockFile::MockFile(MockFile&& other) noexcept : m_temp_dir{ std::move(other.m_temp_dir) } {
+MockFile::MockFile(MockFile&& other) noexcept : m_temp_dir{std::move(other.m_temp_dir)} {
 	//
 }
 
@@ -75,7 +75,7 @@ MockFile::~MockFile() noexcept(false) {
 
 MockFileFuse::MockFileFuse(
     std::initializer_list<std::tuple<std::string, FileData, MockFlagsCpp>>&& data, bool debug)
-    : m_data_c{ std::make_unique<Data>(std::move(data)) }, m_debug{ debug } {}
+    : m_data_c{std::make_unique<Data>(std::move(data))}, m_debug{debug} {}
 
 [[nodiscard]] std::unique_ptr<ActiveFUSE> MockFileFuse::get_fuse() const {
 
@@ -84,11 +84,11 @@ MockFileFuse::MockFileFuse(
 	auto result = create_new_fuse_file(path_dup, this->m_data_c->data(), this->m_data_c->size(),
 	                                   this->m_debug);
 
-	IF_FUSE_CREATE_RESULT_IS_ERROR_CONST(result) {
-		throw std::runtime_error(std::string{ "Couldn't create fuse file: " } +
+	IF_TJSON_HELPERS_TESTS_FUSE_CREATE_RESULT_IS_ERROR_CONST(result) {
+		throw std::runtime_error(std::string{"Couldn't create fuse file: "} +
 		                         string_from_tstr_static(error));
 	}
-	FUSEHandle* handle = fuse_create_result_get_as_ok(result).handle;
+	FUSEHandle* handle = tjson_helpers_tests_fuse_create_result_get_as_ok(result).handle;
 
 	if(handle == nullptr) {
 		throw std::runtime_error("Couldn't create fuse file: ok returned nullptr");
@@ -111,7 +111,7 @@ MockFileFuse::~MockFileFuse() noexcept(false) {
 }
 
 MockFileFuse::MockFileFuse(MockFileFuse&& other) noexcept
-    : m_data_c{ std::move(other.m_data_c) }, m_debug{ other.m_debug } {
+    : m_data_c{std::move(other.m_data_c)}, m_debug{other.m_debug} {
 	other.m_data_c = nullptr;
 }
 
@@ -127,22 +127,22 @@ MockFileFuse& MockFileFuse::MockFileFuse::operator=(MockFileFuse&& other) noexce
 
 [[nodiscard]] static FuseFileMockFlags c_flags_from(const MockFlagsCpp& flags) {
 	return FuseFileMockFlags{
-		.scenario = flags.scenario,
+	    .scenario = flags.scenario,
 	};
 }
 
 FuseFilesArrayC::FuseFilesArrayC(
     const std::vector<std::tuple<std::string, FileData, MockFlagsCpp>>& data)
-    : m_size{ data.size() } {
+    : m_size{data.size()} {
 
 	this->m_files = (FuseFile*)malloc(sizeof(FuseFile) * data.size());
 
 	for(size_t i = 0; i < data.size(); ++i) {
 		const auto& d = data.at(i);
-		this->m_files[i] = FuseFile{ .name = strdup(std::get<0>(d).c_str()),
-			                         .content = { .data = strdup(std::get<1>(d).c_str()),
-			                                      .size = std::get<1>(d).size() },
-			                         .flags = c_flags_from(std::get<2>(d)) };
+		this->m_files[i] = FuseFile{
+		    .name = strdup(std::get<0>(d).c_str()),
+		    .content = {.data = strdup(std::get<1>(d).c_str()), .size = std::get<1>(d).size()},
+		    .flags = c_flags_from(std::get<2>(d))};
 	}
 }
 
@@ -155,7 +155,7 @@ FuseFilesArrayC::FuseFilesArrayC(
 }
 
 FuseFilesArrayC::FuseFilesArrayC(FuseFilesArrayC&& other) noexcept
-    : m_files{ other.m_files }, m_size{ std::move(other.m_size) } {
+    : m_files{other.m_files}, m_size{std::move(other.m_size)} {
 	other.m_files = nullptr;
 }
 FuseFilesArrayC& FuseFilesArrayC::operator=(FuseFilesArrayC&& other) noexcept {
@@ -183,11 +183,10 @@ FuseFilesArrayC::~FuseFilesArrayC() {
 	this->m_files = nullptr;
 }
 
-ActiveFUSE::ActiveFUSE(FUSEHandle* handle, char* path_dup)
-    : m_handle{ handle }, m_path{ path_dup } {}
+ActiveFUSE::ActiveFUSE(FUSEHandle* handle, char* path_dup) : m_handle{handle}, m_path{path_dup} {}
 
 ActiveFUSE::ActiveFUSE(ActiveFUSE&& other) noexcept
-    : m_handle{ std::move(other.m_handle) }, m_path{ std::move(other.m_path) } {
+    : m_handle{std::move(other.m_handle)}, m_path{std::move(other.m_path)} {
 	other.m_handle = nullptr;
 	other.m_path = nullptr;
 }
@@ -211,7 +210,7 @@ ActiveFUSE::~ActiveFUSE() noexcept(false) {
 	int fuse_result = clear_fuse_file(this->m_handle);
 
 	if(fuse_result != 0) {
-		throw std::runtime_error(std::string{ "Fuse destruction failed: " } +
+		throw std::runtime_error(std::string{"Fuse destruction failed: "} +
 		                         std::to_string(fuse_result));
 	}
 	this->m_handle = nullptr;

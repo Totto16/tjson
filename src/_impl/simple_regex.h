@@ -15,15 +15,16 @@ typedef struct {
 	regex_t regex;
 } SimpleRegex;
 
+#include "../tjson/impl_variants.h"
 #include "../tjson/variants.h"
 
-GENERATE_VARIANT_ALL_SIMPLE_REGEX_RESULT() // GCOVR_EXCL_LINE
+GENERATE_VARIANT_ALL_TJSON_HELPERS_SIMPLE_REGEX_RESULT() // GCOVR_EXCL_LINE
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-NODISCARD SimpleRegexResult simple_regex_compile(const tstr* str);
+NODISCARD TjsonHelpersSimpleRegexResult simple_regex_compile(const tstr* str);
 
 NODISCARD bool simple_regex_match(const SimpleRegex* regex, const tstr* str);
 

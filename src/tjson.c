@@ -177,9 +177,8 @@ static void json_parse_impl_skip_ws(JsonParseState* const state) {
 }
 
 NODISCARD JsonSourceLocation json_source_location_get_null(void) {
-	return (JsonSourceLocation){ .source =
-		                             new_json_source_file((JsonFileSource){ .file_path = NULL }),
-		                         .pos = (JsonSourcePosition){ .line = 0, .col = 0 } };
+	return (JsonSourceLocation){.source = new_json_source_file((JsonFileSource){.file_path = NULL}),
+	                            .pos = (JsonSourcePosition){.line = 0, .col = 0}};
 }
 
 NODISCARD bool json_source_location_is_null(JsonSourceLocation location) {
@@ -200,7 +199,7 @@ NODISCARD bool json_source_location_is_null(JsonSourceLocation location) {
 
 NODISCARD static JsonError make_json_error_at(const JsonSourceLocation loc,
                                               const tstr_static message) {
-	return (JsonError){ .message = message, .loc = loc };
+	return (JsonError){.message = message, .loc = loc};
 }
 
 NODISCARD static JsonParseResult json_parse_impl_parse_boolean(JsonParseState* const state) {
@@ -215,8 +214,7 @@ NODISCARD static JsonParseResult json_parse_impl_parse_boolean(JsonParseState* c
 
 			json_parse_state_skip_by(state, false_value.len, true);
 
-			return new_json_parse_result_ok(
-			    new_json_value_boolean((JsonBoolean){ .value = false }));
+			return new_json_parse_result_ok(new_json_value_boolean((JsonBoolean){.value = false}));
 		}
 	}
 
@@ -226,7 +224,7 @@ NODISCARD static JsonParseResult json_parse_impl_parse_boolean(JsonParseState* c
 
 			json_parse_state_skip_by(state, true_value.len, true);
 
-			return new_json_parse_result_ok(new_json_value_boolean((JsonBoolean){ .value = true }));
+			return new_json_parse_result_ok(new_json_value_boolean((JsonBoolean){.value = true}));
 		}
 	}
 
@@ -322,7 +320,7 @@ NODISCARD tstr_static json_object_add_entry_moved(JsonObject* const json_object,
                                                       const key,
                                                   const JsonValue value) {
 
-	JsonObjectKey key_normal = { .string = *TJSON_GET_MOVED_VALUE(key) };
+	JsonObjectKey key_normal = {.string = *TJSON_GET_MOVED_VALUE(key)};
 
 	*TJSON_GET_MOVED_VALUE(key) = NULL;
 
@@ -338,7 +336,7 @@ NODISCARD tstr_static json_object_add_entry_moved(JsonObject* const json_object,
 NODISCARD tstr_static json_object_add_entry_dup(JsonObject* const json_object,
                                                 JsonString* const key, const JsonValue value) {
 
-	JsonObjectKey key_dup = { .string = RC_ACQUIRE(JsonString, key) };
+	JsonObjectKey key_dup = {.string = RC_ACQUIRE(JsonString, key)};
 
 	const tstr_static add_result = json_object_add_entry_impl(json_object, key_dup, value);
 
@@ -374,7 +372,7 @@ TJSON_NODISCARD tstr_static json_object_add_entry_view(JsonObject* json_object, 
 }
 
 NODISCARD static inline JsonError json_error_none(const JsonSourceLocation loc) {
-	return (JsonError){ .message = tstr_static_null(), .loc = loc };
+	return (JsonError){.message = tstr_static_null(), .loc = loc};
 }
 
 NODISCARD static bool json_error_is_none(const JsonError error) {
@@ -985,7 +983,7 @@ typedef int16_t JsonExpNum;
 
 #define STATIC_ASSERT_SAME_TYPE(T1, T2) \
 	static_assert( \
-	    _Generic((T1){ 0 }, T2: true, default: false), /* NOLINT(bugprone-macro-parentheses)*/ \
+	    _Generic((T1){0}, T2: true, default: false), /* NOLINT(bugprone-macro-parentheses)*/ \
 	    "Types are not the same")
 
 STATIC_ASSERT_SAME_TYPE(JsonExpNum, int16_t);
@@ -1301,15 +1299,16 @@ NODISCARD static tstr_static json_string_add_char_impl(JsonString* const json_st
 	return tstr_static_null();
 }
 
-GENERATE_VARIANT_ALL_UTF8_NEXT_CHAR_RESULT() // GCOVR_EXCL_BR_LINE GCOVR_EXCL_LINE
+GENERATE_VARIANT_ALL_TJSON_HELPERS_UTF8_NEXT_CHAR_RESULT() // GCOVR_EXCL_BR_LINE GCOVR_EXCL_LINE
 
-NODISCARD static Utf8NextCharResult utf8_get_next_char_and_consume(JsonParseState* const state) {
+NODISCARD static TjsonHelpersUtf8NextCharResult
+utf8_get_next_char_and_consume(JsonParseState* const state) {
 
 	if(json_parse_state_is_eof(*state)) { // GCOVR_EXCL_BR_WITHOUT_HIT: 1/2
 		// NOTE: unreachable, as all the calling functions make sure,. that we are not eof, but
 		// this might be usefull, if we ever expose this function
 		ASSERT(false && "IMPLEMENTATION ERROR"); // GCOVR_EXCL_LINE
-		return new_utf8_next_char_result_error(make_json_error_at(
+		return new_tjson_helpers_utf8_next_char_result_error(make_json_error_at(
 		    state->loc, TSTR_STATIC_LIT("empty string: <EOF> when getting next char")));
 	}
 
@@ -1318,7 +1317,7 @@ NODISCARD static Utf8NextCharResult utf8_get_next_char_and_consume(JsonParseStat
 	                                                 (long)(state->view.len), &codepoint);
 
 	if(result < 0) {
-		return new_utf8_next_char_result_error(
+		return new_tjson_helpers_utf8_next_char_result_error(
 		    make_json_error_at(state->loc, tstr_static_from_static_cstr(utf8proc_errmsg(result))));
 	}
 
@@ -1328,12 +1327,12 @@ NODISCARD static Utf8NextCharResult utf8_get_next_char_and_consume(JsonParseStat
 
 		ASSERT(false && "IMPLEMENTATION ERROR"); // GCOVR_EXCL_LINE
 
-		return new_utf8_next_char_result_error(
+		return new_tjson_helpers_utf8_next_char_result_error(
 		    make_json_error_at(state->loc, TSTR_STATIC_LIT("invalid codepoint length")));
 	}
 	json_parse_state_skip_by(state, (size_t)result, true);
 
-	return new_utf8_next_char_result_ok(codepoint);
+	return new_tjson_helpers_utf8_next_char_result_ok(codepoint);
 }
 
 NODISCARD static JsonParseResult json_parse_impl_parse_string(JsonParseState* const state) {
@@ -1398,14 +1397,15 @@ NODISCARD static JsonParseResult json_parse_impl_parse_string(JsonParseState* co
 			    TSTR_STATIC_LIT("empty string: expected '\"' or string-char but got <EOF>")));
 		}
 
-		const Utf8NextCharResult result = utf8_get_next_char_and_consume(state);
+		const TjsonHelpersUtf8NextCharResult result = utf8_get_next_char_and_consume(state);
 
-		IF_UTF8_NEXT_CHAR_RESULT_IS_ERROR_CONST(result) { // GCOVR_EXCL_BR_WITHOUT_HIT: 2/6
+		IF_TJSON_HELPERS_UTF8_NEXT_CHAR_RESULT_IS_ERROR_CONST(
+		    result) { // GCOVR_EXCL_BR_WITHOUT_HIT: 2/6
 			FREE_AT_END();
 			return new_json_parse_result_error(error);
 		}
 
-		Utf8Codepoint codepoint = utf8_next_char_result_get_as_ok(result);
+		Utf8Codepoint codepoint = tjson_helpers_utf8_next_char_result_get_as_ok(result);
 
 		if(codepoint < 0) { // GCOVR_EXCL_BR_WITHOUT_HIT: 1/2
 			// NOTE: i am not sure why the codepoint is signed, as i can't find a way, to produce a
@@ -1776,33 +1776,33 @@ NODISCARD static JsonParseResult json_value_parse_from_str_impl(const JsonParseS
 
 NODISCARD JsonParseResult json_value_parse_from_str(const tstr_view data) {
 	const JsonParseState state = {
-		.view = data,
-		.loc = (JsonSourceLocation){ .source =
-		                                 new_json_source_string((JsonStringSource){ .data = data }),
-		                             .pos = (JsonSourcePosition){ .line = 0, .col = 0 } }
-	};
+	    .view = data,
+	    .loc =
+	        (JsonSourceLocation){.source = new_json_source_string((JsonStringSource){.data = data}),
+	                             .pos = (JsonSourcePosition){.line = 0, .col = 0}}};
 
 	return json_value_parse_from_str_impl(state);
 }
 
 NODISCARD JsonParseResult json_value_parse_from_file(const tstr* const file_path) {
 
-	ReadFileResult file_result = read_entire_file(file_path);
+	TjsonHelpersReadFileResult file_result = read_entire_file(file_path);
 
-	IF_READ_FILE_RESULT_IS_ERROR_CONST(file_result) { // GCOVR_EXCL_BR_WITHOUT_HIT: 2/6
+	IF_TJSON_HELPERS_READ_FILE_RESULT_IS_ERROR_CONST(
+	    file_result) { // GCOVR_EXCL_BR_WITHOUT_HIT: 2/6
 		return new_json_parse_result_error(
 		    make_json_error_at(json_source_location_get_null(), error.error));
 	}
 
-	tstr file = read_file_result_get_as_ok(file_result).file;
+	tstr file = tjson_helpers_read_file_result_get_as_ok(file_result).file;
 
 	const tstr_view str_view = tstr_as_view(&file);
 
-	const JsonParseState state = { .view = str_view,
-		                           .loc = (JsonSourceLocation){
-		                               .source = new_json_source_file(
-		                                   (JsonFileSource){ .file_path = file_path }),
-		                               .pos = (JsonSourcePosition){ .line = 0, .col = 0 } } };
+	const JsonParseState state = {
+	    .view = str_view,
+	    .loc = (JsonSourceLocation){
+	        .source = new_json_source_file((JsonFileSource){.file_path = file_path}),
+	        .pos = (JsonSourcePosition){.line = 0, .col = 0}}};
 
 	const JsonParseResult result = json_value_parse_from_str_impl(state);
 
@@ -2197,7 +2197,7 @@ NODISCARD const JsonObjectEntry* json_object_get_entry_by_key(const JsonObject* 
 		return NULL;
 	}
 
-	const JsonObjectKey correct_key = { .string = key };
+	const JsonObjectKey correct_key = {.string = key};
 
 	const TMAP_TYPENAME_ENTRY(JsonValueMapImpl)* const result =
 	    TMAP_GET_ENTRY(JsonValueMapImpl, &(object->value), correct_key);
@@ -2272,19 +2272,19 @@ NODISCARD JsonString* json_get_string_from_tstr_view(tstr_view str_view) {
 		return NULL;
 	}
 
-	const Utf8DataResult result = get_utf8_string(str_view);
+	const TjsonHelpersUtf8DataResult result = get_utf8_string(str_view);
 
 #define FREE_AT_END() \
 	do { \
 		free_json_string(string); \
 	} while(false)
 
-	IF_UTF8_DATA_RESULT_IS_ERROR_IGN(result) {
+	IF_TJSON_HELPERS_UTF8_DATA_RESULT_IS_ERROR_IGN(result) {
 		FREE_AT_END();
 		return NULL;
 	}
 
-	const Utf8Data data = utf8_data_result_get_as_ok(result);
+	const Utf8Data data = tjson_helpers_utf8_data_result_get_as_ok(result);
 
 #undef FREE_AT_END
 #define FREE_AT_END() \

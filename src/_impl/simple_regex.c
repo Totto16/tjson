@@ -2,7 +2,7 @@
 
 #define ERR_BUF_SIZE 512
 
-NODISCARD SimpleRegexResult simple_regex_compile(const tstr* const str) {
+NODISCARD TjsonHelpersSimpleRegexResult simple_regex_compile(const tstr* const str) {
 	// see: https://json-schema.org/understanding-json-schema/reference/regular_expressions
 	// and man regcomp
 
@@ -22,18 +22,18 @@ NODISCARD SimpleRegexResult simple_regex_compile(const tstr* const str) {
 		if(bytes_written > ERR_BUF_SIZE) { // GCOVR_EXCL_BR_WITHOUT_HIT: 1/2
 			// NOTE: I checked all possible errors, and there are no big ones, so this can't bet
 			// tested
-			TJSON_FREE(errbuf);                         // GCOVR_EXCL_LINE
-			return new_simple_regex_result_error(       // GCOVR_EXCL_LINE
-			    TSTR_LIT("error in error allocation")); // GCOVR_EXCL_LINE
+			TJSON_FREE(errbuf);                                 // GCOVR_EXCL_LINE
+			return new_tjson_helpers_simple_regex_result_error( // GCOVR_EXCL_LINE
+			    TSTR_LIT("error in error allocation"));         // GCOVR_EXCL_LINE
 		}
 
 		errbuf[bytes_written] = (LibCChar)'\0';
 		const tstr error = tstr_own(errbuf, bytes_written, ERR_BUF_SIZE);
 
-		return new_simple_regex_result_error(error);
+		return new_tjson_helpers_simple_regex_result_error(error);
 	}
 
-	return new_simple_regex_result_ok(result);
+	return new_tjson_helpers_simple_regex_result_ok(result);
 }
 
 NODISCARD bool simple_regex_match(const SimpleRegex* const regex, const tstr* const str) {
@@ -47,7 +47,7 @@ NODISCARD bool simple_regex_match(const SimpleRegex* const regex, const tstr* co
 	// define string boundaries in the first pmatch value
 	const LibCInt execute_flags = REG_STARTEND;
 
-	regmatch_t pmatch[1] = { (regmatch_t){ .rm_so = 0, .rm_eo = (regoff_t)tstr_len(str) } };
+	regmatch_t pmatch[1] = {(regmatch_t){.rm_so = 0, .rm_eo = (regoff_t)tstr_len(str)}};
 
 	const LibCInt match_result = regexec(&(regex->regex), tstr_cstr(str), 1, pmatch, execute_flags);
 

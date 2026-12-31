@@ -25,8 +25,7 @@ doctest::String os_stream_formattable_to_doctest(const T& value)
 	std::stringstream str{};
 	str << value;
 	std::string string = str.str();
-	return doctest::String{ string.c_str(),
-		                    static_cast<doctest::String::size_type>(string.size()) };
+	return doctest::String{string.c_str(), static_cast<doctest::String::size_type>(string.size())};
 }
 
 // #include <support/helpers.hpp>
@@ -126,14 +125,14 @@ template <> struct StringMaker<JsonParseResultType> {
 	}
 };
 
-template <> struct StringMaker<Utf8DataResult> {
-	static String convert(const Utf8DataResult& result) {
+template <> struct StringMaker<TjsonHelpersUtf8DataResult> {
+	static String convert(const TjsonHelpersUtf8DataResult& result) {
 		return ::os_stream_formattable_to_doctest(result);
 	}
 };
 
-template <> struct StringMaker<Utf8DataResultType> {
-	static String convert(const Utf8DataResultType& result_type) {
+template <> struct StringMaker<TjsonHelpersUtf8DataResultType> {
+	static String convert(const TjsonHelpersUtf8DataResultType& result_type) {
 		return ::os_stream_formattable_to_doctest(result_type);
 	}
 };

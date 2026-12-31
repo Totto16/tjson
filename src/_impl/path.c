@@ -5,12 +5,13 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-NODISCARD ReadFileResult read_entire_file(const tstr* const file_path) {
+NODISCARD TjsonHelpersReadFileResult read_entire_file(const tstr* const file_path) {
 
 	int file_descriptor = open(tstr_cstr(file_path), O_RDONLY);
 
 	if(file_descriptor < 0) {
-		return new_read_file_result_error(TSTR_STATIC_LIT("Couldn't open file for reading"));
+		return new_tjson_helpers_read_file_result_error(
+		    TSTR_STATIC_LIT("Couldn't open file for reading"));
 	}
 
 #define FREE_AT_END() \
@@ -24,12 +25,14 @@ NODISCARD ReadFileResult read_entire_file(const tstr* const file_path) {
 
 	if(result != 0) {
 		FREE_AT_END();
-		return new_read_file_result_error(TSTR_STATIC_LIT("Couldn't get stats of the file"));
+		return new_tjson_helpers_read_file_result_error(
+		    TSTR_STATIC_LIT("Couldn't get stats of the file"));
 	}
 
 	if(statbuf.st_size < 0) {
 		FREE_AT_END();
-		return new_read_file_result_error(TSTR_STATIC_LIT("Couldn't get the file size"));
+		return new_tjson_helpers_read_file_result_error(
+		    TSTR_STATIC_LIT("Couldn't get the file size"));
 	}
 
 	const size_t file_size = (size_t)statbuf.st_size;
@@ -38,7 +41,8 @@ NODISCARD ReadFileResult read_entire_file(const tstr* const file_path) {
 
 	if(file_data == NULL) {
 		FREE_AT_END();
-		return new_read_file_result_error(TSTR_STATIC_LIT("Couldn't allocate file data"));
+		return new_tjson_helpers_read_file_result_error(
+		    TSTR_STATIC_LIT("Couldn't allocate file data"));
 	}
 
 #undef FREE_AT_END
@@ -63,13 +67,15 @@ NODISCARD ReadFileResult read_entire_file(const tstr* const file_path) {
 				}
 
 				FREE_AT_END();
-				return new_read_file_result_error(TSTR_STATIC_LIT("Couldn't read from the file"));
+				return new_tjson_helpers_read_file_result_error(
+				    TSTR_STATIC_LIT("Couldn't read from the file"));
 			}
 
 			if(read_result == 0) {
 				if(remaining_size != 0) {
 					FREE_AT_END();
-					return new_read_file_result_error(TSTR_STATIC_LIT("Read to few data"));
+					return new_tjson_helpers_read_file_result_error(
+					    TSTR_STATIC_LIT("Read to few data"));
 				}
 
 				break;
@@ -85,7 +91,7 @@ NODISCARD ReadFileResult read_entire_file(const tstr* const file_path) {
 
 			if(read_amount > remaining_size) {
 				FREE_AT_END();
-				return new_read_file_result_error(
+				return new_tjson_helpers_read_file_result_error(
 				    TSTR_STATIC_LIT("File size was wrong, we expected EOF not more data"));
 			}
 
@@ -104,12 +110,12 @@ NODISCARD ReadFileResult read_entire_file(const tstr* const file_path) {
 
 	if(close_result != 0) {
 		FREE_AT_END();
-		return new_read_file_result_error(TSTR_STATIC_LIT("Couldn't close file"));
+		return new_tjson_helpers_read_file_result_error(TSTR_STATIC_LIT("Couldn't close file"));
 	}
 
 	const tstr result_str = tstr_own(file_data, file_size, file_size);
 
-	return new_read_file_result_ok(result_str);
+	return new_tjson_helpers_read_file_result_ok(result_str);
 }
 
 #undef FREE_AT_END

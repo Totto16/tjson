@@ -10,15 +10,16 @@
 
 #include <tstr.h>
 
+#include "../tjson/impl_variants.h"
 #include "../tjson/variants.h"
 
-GENERATE_VARIANT_ALL_READ_FILE_RESULT() // GCOVR_EXCL_LINE
+GENERATE_VARIANT_ALL_TJSON_HELPERS_READ_FILE_RESULT() // GCOVR_EXCL_LINE
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-NODISCARD ReadFileResult read_entire_file(const tstr* file_path);
+NODISCARD TjsonHelpersReadFileResult read_entire_file(const tstr* file_path);
 
 #ifdef __cplusplus
 }

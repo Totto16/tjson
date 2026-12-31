@@ -4,6 +4,7 @@
 
 #include "../utils.h"
 
+#include "../../tjson/impl_variants.h"
 #include "../../tjson/variants.h"
 
 GENERATE_VARIANT_ALL_ALLOCATOR_FUNCTION_HANDLE_CONTENT()
@@ -135,9 +136,8 @@ AllocatorFunctionHandle* tjson_coverage_allocator_get_handle(const AllocatorFunc
 		return NULL;        // GCOVR_EXCL_LINE
 	}
 
-	*allocated =
-	    (AllocatorFunctionHandle){ .content = new_allocator_function_handle_content_fail_never(),
-		                           .type = type };
+	*allocated = (AllocatorFunctionHandle){
+	    .content = new_allocator_function_handle_content_fail_never(), .type = type};
 
 	*to_use = allocated;
 

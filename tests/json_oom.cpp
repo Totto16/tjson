@@ -35,13 +35,13 @@ TEST_CASE("testing oom behaviour of json functions <json_oom_tester>") {
 
 			JsonError result = json_parse_result_get_as_error(parse_result);
 
-			const auto actual_error = JsonErrorCpp{ result };
+			const auto actual_error = JsonErrorCpp{result};
 
 			// just here as a dummy tstr_view
 			const auto dummy_str_view = tstr_view_from("__dummy_str_view__impl__");
 			auto expected_error = JsonErrorCpp::with_string_loc(
 			    "Internal OOM error: string allocation failed while parsing one", dummy_str_view,
-			    JsonSourcePosition{ .line = 0, .col = 1 });
+			    JsonSourcePosition{.line = 0, .col = 1});
 
 			REQUIRE_EQ(actual_error, expected_error);
 		}();
@@ -64,13 +64,13 @@ TEST_CASE("testing oom behaviour of json functions <json_oom_tester>") {
 
 			JsonError result = json_parse_result_get_as_error(parse_result);
 
-			const auto actual_error = JsonErrorCpp{ result };
+			const auto actual_error = JsonErrorCpp{result};
 
 			// just here as a dummy tstr_view
 			const auto dummy_str_view = tstr_view_from("__dummy_str_view__impl__");
 			auto expected_error = JsonErrorCpp::with_string_loc(
 			    "Internal OOM error: object allocation failed while parsing an empty object",
-			    dummy_str_view, JsonSourcePosition{ .line = 0, .col = 2 });
+			    dummy_str_view, JsonSourcePosition{.line = 0, .col = 2});
 
 			REQUIRE_EQ(actual_error, expected_error);
 		}();
@@ -93,13 +93,13 @@ TEST_CASE("testing oom behaviour of json functions <json_oom_tester>") {
 
 			JsonError result = json_parse_result_get_as_error(parse_result);
 
-			const auto actual_error = JsonErrorCpp{ result };
+			const auto actual_error = JsonErrorCpp{result};
 
 			// just here as a dummy tstr_view
 			const auto dummy_str_view = tstr_view_from("__dummy_str_view__impl__");
 			auto expected_error = JsonErrorCpp::with_string_loc(
 			    "Internal OOM error: object allocation failed while parsing an object",
-			    dummy_str_view, JsonSourcePosition{ .line = 0, .col = 1 });
+			    dummy_str_view, JsonSourcePosition{.line = 0, .col = 1});
 
 			REQUIRE_EQ(actual_error, expected_error);
 		}();
@@ -122,13 +122,12 @@ TEST_CASE("testing oom behaviour of json functions <json_oom_tester>") {
 
 			JsonError result = json_parse_result_get_as_error(parse_result);
 
-			const auto actual_error = JsonErrorCpp{ result };
+			const auto actual_error = JsonErrorCpp{result};
 
 			// just here as a dummy tstr_view
 			const auto dummy_str_view = tstr_view_from("__dummy_str_view__impl__");
-			auto expected_error =
-			    JsonErrorCpp::with_string_loc("json object add error", dummy_str_view,
-			                                  JsonSourcePosition{ .line = 0, .col = 13 });
+			auto expected_error = JsonErrorCpp::with_string_loc(
+			    "json object add error", dummy_str_view, JsonSourcePosition{.line = 0, .col = 13});
 
 			REQUIRE_EQ(actual_error, expected_error);
 		}();
@@ -141,7 +140,7 @@ TEST_CASE("testing oom behaviour of json functions <json_oom_tester>") {
 			JsonObject* object = json_object_get_empty();
 
 			REQUIRE_NE(object, nullptr);
-			CAutoFreePtr<JsonObject> defer_tests = { object, free_json_object };
+			CAutoFreePtr<JsonObject> defer_tests = {object, free_json_object};
 
 			tstr key = TSTR_LIT("key1");
 
@@ -166,7 +165,7 @@ TEST_CASE("testing oom behaviour of json functions <json_oom_tester>") {
 			JsonObject* object = json_object_get_empty();
 
 			REQUIRE_NE(object, nullptr);
-			CAutoFreePtr<JsonObject> defer_tests = { object, free_json_object };
+			CAutoFreePtr<JsonObject> defer_tests = {object, free_json_object};
 
 			const bool mock_res = mock_allocator.malloc().always_fail();
 			REQUIRE_TRUE(mock_res);
@@ -199,13 +198,13 @@ TEST_CASE("testing oom behaviour of json functions <json_oom_tester>") {
 
 			JsonError result = json_parse_result_get_as_error(parse_result);
 
-			const auto actual_error = JsonErrorCpp{ result };
+			const auto actual_error = JsonErrorCpp{result};
 
 			// just here as a dummy tstr_view
 			const auto dummy_str_view = tstr_view_from("__dummy_str_view__impl__");
 			auto expected_error = JsonErrorCpp::with_string_loc(
 			    "Internal OOM error: array allocation failed while parsing an empty array",
-			    dummy_str_view, JsonSourcePosition{ .line = 0, .col = 2 });
+			    dummy_str_view, JsonSourcePosition{.line = 0, .col = 2});
 
 			REQUIRE_EQ(actual_error, expected_error);
 		}();
@@ -228,13 +227,13 @@ TEST_CASE("testing oom behaviour of json functions <json_oom_tester>") {
 
 			JsonError result = json_parse_result_get_as_error(parse_result);
 
-			const auto actual_error = JsonErrorCpp{ result };
+			const auto actual_error = JsonErrorCpp{result};
 
 			// just here as a dummy tstr_view
 			const auto dummy_str_view = tstr_view_from("__dummy_str_view__impl__");
 			auto expected_error = JsonErrorCpp::with_string_loc(
 			    "Internal OOM error: array allocation failed while parsing an array",
-			    dummy_str_view, JsonSourcePosition{ .line = 0, .col = 1 });
+			    dummy_str_view, JsonSourcePosition{.line = 0, .col = 1});
 
 			REQUIRE_EQ(actual_error, expected_error);
 		}();
@@ -257,12 +256,12 @@ TEST_CASE("testing oom behaviour of json functions <json_oom_tester>") {
 
 			JsonError result = json_parse_result_get_as_error(parse_result);
 
-			const auto actual_error = JsonErrorCpp{ result };
+			const auto actual_error = JsonErrorCpp{result};
 
 			// just here as a dummy tstr_view
 			const auto dummy_str_view = tstr_view_from("__dummy_str_view__impl__");
 			auto expected_error = JsonErrorCpp::with_string_loc(
-			    "json array add error", dummy_str_view, JsonSourcePosition{ .line = 0, .col = 2 });
+			    "json array add error", dummy_str_view, JsonSourcePosition{.line = 0, .col = 2});
 
 			REQUIRE_EQ(actual_error, expected_error);
 		}();
@@ -281,23 +280,23 @@ TEST_CASE("testing oom behaviour of json functions <json_oom_tester>") {
 
 			auto parse_result = json_value_parse_from_str(str_view);
 
-			CAutoFreePtr<JsonParseResult> defer_parse_result = { &parse_result,
-				                                                 [](JsonParseResult* res) -> void {
-				                                                     // noop, as the error is a
-				                                                     // tstr_static
-				                                                     free_json_parse_result(*res);
-				                                                 } };
+			CAutoFreePtr<JsonParseResult> defer_parse_result = {&parse_result,
+			                                                    [](JsonParseResult* res) -> void {
+				                                                    // noop, as the error is a
+				                                                    // tstr_static
+				                                                    free_json_parse_result(*res);
+			                                                    }};
 
 			REQUIRE_EQ(parse_result, JsonParseResultTypeError);
 
 			JsonError result = json_parse_result_get_as_error(parse_result);
 
-			const auto actual_error = JsonErrorCpp{ result };
+			const auto actual_error = JsonErrorCpp{result};
 
 			// just here as a dummy tstr_view
 			const auto dummy_str_view = tstr_view_from("__dummy_str_view__impl__");
 			auto expected_error = JsonErrorCpp::with_string_loc(
-			    "json string add error", dummy_str_view, JsonSourcePosition{ .line = 0, .col = 2 });
+			    "json string add error", dummy_str_view, JsonSourcePosition{.line = 0, .col = 2});
 
 			REQUIRE_EQ(actual_error, expected_error);
 		}();
@@ -314,11 +313,11 @@ TEST_CASE("testing oom behaviour of json functions <json_oom_tester>") {
 
 			const tstr_view str_view = helpers::tstr_view_from_str(json_str);
 
-			const Utf8DataResult parse_result = get_utf8_string(str_view);
+			const TjsonHelpersUtf8DataResult parse_result = get_utf8_string(str_view);
 
-			REQUIRE_EQ(parse_result, Utf8DataResultTypeError);
+			REQUIRE_EQ(parse_result, TjsonHelpersUtf8DataResultTypeError);
 
-			tstr_static actual_error = utf8_data_result_get_as_error(parse_result);
+			tstr_static actual_error = tjson_helpers_utf8_data_result_get_as_error(parse_result);
 
 			REQUIRE_EQ(actual_error, "failed malloc"_tstr_static);
 		}();
@@ -335,11 +334,11 @@ TEST_CASE("testing oom behaviour of json functions <json_oom_tester>") {
 
 			const tstr_view str_view = helpers::tstr_view_from_str(json_str);
 
-			const Utf8DataResult parse_result = get_utf8_string(str_view);
+			const TjsonHelpersUtf8DataResult parse_result = get_utf8_string(str_view);
 
-			REQUIRE_EQ(parse_result, Utf8DataResultTypeError);
+			REQUIRE_EQ(parse_result, TjsonHelpersUtf8DataResultTypeError);
 
-			tstr_static actual_error = utf8_data_result_get_as_error(parse_result);
+			tstr_static actual_error = tjson_helpers_utf8_data_result_get_as_error(parse_result);
 
 			REQUIRE_EQ(actual_error, "failed realloc"_tstr_static);
 		}();
@@ -360,7 +359,7 @@ TEST_CASE("testing oom mock implementation <oom_mock_impl>") {
 		[]() -> void {
 			const auto mock_allocator = mock::CMockAllocator::get_instance();
 
-			const std::vector<size_t> fail_amounts = { 1, 30, 200 };
+			const std::vector<size_t> fail_amounts = {1, 30, 200};
 
 			for(const auto& fail_amount : fail_amounts) {
 

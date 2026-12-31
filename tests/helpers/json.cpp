@@ -31,7 +31,7 @@ std::ostream& operator<<(std::ostream& os, const JsonValue& json_value) {
 #pragma GCC diagnostic pop
 }
 
-JsonStringCpp::JsonStringCpp(JsonString* value) : m_value{ value } {}
+JsonStringCpp::JsonStringCpp(JsonString* value) : m_value{value} {}
 
 [[nodiscard]] bool JsonStringCpp::operator==(const JsonStringCpp& json_string2) const {
 	return json_string_eq(this->m_value, json_string2.m_value);
@@ -41,7 +41,7 @@ JsonStringCpp::JsonStringCpp(JsonString* value) : m_value{ value } {}
 	return json_string_eq(this->m_value, json_string2);
 }
 
-JsonArrayCpp::JsonArrayCpp(JsonArray* value) : m_value{ value } {}
+JsonArrayCpp::JsonArrayCpp(JsonArray* value) : m_value{value} {}
 
 [[nodiscard]] static bool json_array_eq_impl(const JsonArray* const json_array1,
                                              const JsonArray* const json_array2) {
@@ -57,7 +57,7 @@ JsonArrayCpp::JsonArrayCpp(JsonArray* value) : m_value{ value } {}
 		const JsonValue* val1 = json_array_get_at(json_array1, i);
 		const JsonValue* val2 = json_array_get_at(json_array2, i);
 
-		if(JsonValueCpp{ val1 } != val2) {
+		if(JsonValueCpp{val1} != val2) {
 			return false;
 		}
 	}
@@ -73,7 +73,7 @@ JsonArrayCpp::JsonArrayCpp(JsonArray* value) : m_value{ value } {}
 	return json_array_eq_impl(this->m_value, json_array2);
 }
 
-JsonObjectCpp::JsonObjectCpp(const JsonObject* value) : m_value{ value } {}
+JsonObjectCpp::JsonObjectCpp(const JsonObject* value) : m_value{value} {}
 
 [[nodiscard]] static bool json_object_entry_value_eq(const JsonObjectEntry* const entry1,
                                                      const JsonObjectEntry* const entry2) {
@@ -98,7 +98,7 @@ JsonObjectCpp::JsonObjectCpp(const JsonObject* value) : m_value{ value } {}
 	// as the iteration is not stable, we need to iterate over the one, and assert that the other
 	// one has also the same entry!
 	JsonObjectIter* iter1 = json_object_get_iterator(json_object1);
-	CAutoFreePtr<JsonObjectIter> defer = { iter1, json_object_free_iterator };
+	CAutoFreePtr<JsonObjectIter> defer = {iter1, json_object_free_iterator};
 
 	if(iter1 == nullptr) {
 		return false;
@@ -178,7 +178,7 @@ JsonObjectCpp::JsonObjectCpp(const JsonObject* value) : m_value{ value } {}
 
 			IF_JSON_VALUE_IS_STRING_CONST(*json_value2, string_2) {
 
-				return JsonStringCpp{ string_1 } == string_2;
+				return JsonStringCpp{string_1} == string_2;
 			}
 
 			return false;
@@ -188,7 +188,7 @@ JsonObjectCpp::JsonObjectCpp(const JsonObject* value) : m_value{ value } {}
 
 			IF_JSON_VALUE_IS_ARRAY_CONST(*json_value2, array_2) {
 
-				return JsonArrayCpp{ array_1.arr } == array_2.arr;
+				return JsonArrayCpp{array_1.arr} == array_2.arr;
 			}
 
 			return false;
@@ -198,7 +198,7 @@ JsonObjectCpp::JsonObjectCpp(const JsonObject* value) : m_value{ value } {}
 
 			IF_JSON_VALUE_IS_OBJECT_CONST(*json_value2, object_2) {
 
-				return JsonObjectCpp{ object_1.obj } == object_2.obj;
+				return JsonObjectCpp{object_1.obj} == object_2.obj;
 			}
 
 			return false;
@@ -210,7 +210,7 @@ JsonObjectCpp::JsonObjectCpp(const JsonObject* value) : m_value{ value } {}
 	}
 }
 
-JsonValueCpp::JsonValueCpp(const JsonValue* value) : m_value{ value } {}
+JsonValueCpp::JsonValueCpp(const JsonValue* value) : m_value{value} {}
 
 [[nodiscard]] bool JsonValueCpp::operator==(const JsonValueCpp& json_value2) const {
 	return json_value_eq_impl(this->m_value, json_value2.m_value);
@@ -229,11 +229,11 @@ JsonValueCpp::JsonValueCpp(const JsonValue* value) : m_value{ value } {}
 }
 
 [[nodiscard]] JsonValue json::boolean(const bool& value) {
-	return new_json_value_boolean(JsonBoolean{ .value = value });
+	return new_json_value_boolean(JsonBoolean{.value = value});
 }
 
 [[nodiscard]] JsonValue json::number(const double& value) {
-	return new_json_value_number(JsonNumber{ .value = value });
+	return new_json_value_number(JsonNumber{.value = value});
 }
 
 [[nodiscard]] JsonValue json::number(const int64_t& value) {
@@ -260,7 +260,7 @@ JsonValueCpp::JsonValueCpp(const JsonValue* value) : m_value{ value } {}
 	for(auto&& value : values) {
 		const auto add_result = json_array_add_entry(array, value);
 		if(!tstr_static_is_null(add_result)) {
-			throw std::runtime_error(std::string{ "JSON array initialization failed:" } +
+			throw std::runtime_error(std::string{"JSON array initialization failed:"} +
 			                         string_from_tstr_static(add_result));
 		}
 	}
@@ -291,7 +291,7 @@ template <typename A>
 		const auto add_result = json_object_add_entry_moved(
 		    object, TJSON_MOVE_EXTENDED(JsonString*, JsonStringPtr, key_moved), final_value);
 		if(!tstr_static_is_null(add_result)) {
-			throw std::runtime_error(std::string{ "JSON object entry addition failed for key: " } +
+			throw std::runtime_error(std::string{"JSON object entry addition failed for key: "} +
 			                         string_from_tstr_static(add_result));
 		}
 	}
@@ -311,29 +311,27 @@ json::object(std::initializer_list<std::pair<std::string, JsonValue>>&& values) 
 }
 
 JsonErrorCpp::JsonErrorCpp(std::string&& message, JsonSourceLocation loc)
-    : m_message{ std::move(message) }, m_loc{ loc } {}
+    : m_message{std::move(message)}, m_loc{loc} {}
 
 JsonErrorCpp::JsonErrorCpp(const JsonError& value)
-    : JsonErrorCpp{ string_from_tstr_static(value.message), value.loc } {}
+    : JsonErrorCpp{string_from_tstr_static(value.message), value.loc} {}
 
 JsonErrorCpp JsonErrorCpp::with_no_loc(std::string&& value) {
-	return { std::move(value), json_source_location_get_null() };
+	return {std::move(value), json_source_location_get_null()};
 }
 
 JsonErrorCpp JsonErrorCpp::with_string_loc(std::string&& value, tstr_view data,
                                            JsonSourcePosition pos) {
-	const JsonSourceLocation loc = { .source =
-		                                 new_json_source_string(JsonStringSource{ .data = data }),
-		                             .pos = pos };
-	return { std::move(value), loc };
+	const JsonSourceLocation loc = {
+	    .source = new_json_source_string(JsonStringSource{.data = data}), .pos = pos};
+	return {std::move(value), loc};
 }
 
 JsonErrorCpp JsonErrorCpp::with_file_loc(std::string&& value, const tstr* const file_path,
                                          JsonSourcePosition pos) {
 	const JsonSourceLocation loc = {
-		.source = new_json_source_file(JsonFileSource{ .file_path = file_path }), .pos = pos
-	};
-	return { std::move(value), loc };
+	    .source = new_json_source_file(JsonFileSource{.file_path = file_path}), .pos = pos};
+	return {std::move(value), loc};
 }
 
 [[nodiscard]] static bool operator==(const JsonSourcePosition& source_pos1,
@@ -488,13 +486,14 @@ std::ostream& operator<<(std::ostream& os, JsonParseResultType result_type) {
 	}
 }
 
-[[nodiscard]] bool operator==(const Utf8DataResult& result, Utf8DataResultType result_type) {
-	return get_current_tag_type_for_utf8_data_result(result) == result_type;
+[[nodiscard]] bool operator==(const TjsonHelpersUtf8DataResult& result,
+                              TjsonHelpersUtf8DataResultType result_type) {
+	return get_current_tag_type_for_tjson_helpers_utf8_data_result(result) == result_type;
 }
 
-std::ostream& operator<<(std::ostream& os, const Utf8DataResult& utf8_data_result) {
-	SWITCH_UTF8_DATA_RESULT(utf8_data_result) {
-		CASE_UTF8_DATA_RESULT_IS_ERROR_CONST(utf8_data_result) {
+std::ostream& operator<<(std::ostream& os, const TjsonHelpersUtf8DataResult& utf8_data_result) {
+	SWITCH_TJSON_HELPERS_UTF8_DATA_RESULT(utf8_data_result) {
+		CASE_TJSON_HELPERS_UTF8_DATA_RESULT_IS_ERROR_CONST(utf8_data_result) {
 			os << "Utf8DataResult::Error -> ";
 
 			os << error;
@@ -502,7 +501,7 @@ std::ostream& operator<<(std::ostream& os, const Utf8DataResult& utf8_data_resul
 			return os;
 		}
 		VARIANT_CASE_END();
-		CASE_UTF8_DATA_RESULT_IS_OK_CONST(utf8_data_result) {
+		CASE_TJSON_HELPERS_UTF8_DATA_RESULT_IS_OK_CONST(utf8_data_result) {
 			os << "Utf8DataResult::Ok -> ";
 
 			// TODO
@@ -518,15 +517,15 @@ std::ostream& operator<<(std::ostream& os, const Utf8DataResult& utf8_data_resul
 	}
 }
 
-std::ostream& operator<<(std::ostream& os, Utf8DataResultType result_type) {
+std::ostream& operator<<(std::ostream& os, TjsonHelpersUtf8DataResultType result_type) {
 
 	switch(result_type) {
-		case Utf8DataResultTypeError: {
+		case TjsonHelpersUtf8DataResultTypeError: {
 			os << "Utf8DataResult::Error";
 
 			return os;
 		}
-		case Utf8DataResultTypeOk: {
+		case TjsonHelpersUtf8DataResultTypeOk: {
 			os << "Utf8DataResult::Ok";
 
 			return os;

@@ -10,7 +10,7 @@
 #include <unistd.h>
 
 [[nodiscard]] bool fuse_shared_state_set_state(FuseSharedState* const shared_state,
-                                               FuseState state) {
+                                               TjsonHelpersTestsFuseState state) {
 	int result = pthread_mutex_lock(&(shared_state->mutex));
 	if(result != 0) {
 		return false;
@@ -27,7 +27,7 @@
 }
 
 [[nodiscard]] bool fuse_shared_state_get_state(FuseSharedState* const shared_state,
-                                               FuseState* state) {
+                                               TjsonHelpersTestsFuseState* state) {
 	int result = pthread_mutex_lock(&(shared_state->mutex));
 	if(result != 0) {
 		return false;
@@ -95,15 +95,14 @@ struct SharedAllocatorImpl {
 #define SHARED_ALLOCATOR_ERROR() \
 	((SharedAllocatorResult){ \
 	    .allocator = NULL, \
-	    .memory = (FuseSharedMemory){ .state = NULL, .rest = { .ptr = NULL, .size = 0 } } })
+	    .memory = (FuseSharedMemory){.state = NULL, .rest = {.ptr = NULL, .size = 0}}})
 
 #define SHARED_MEMORY_NAME_LENGTH 128
 
-static const char random_name_chars[] = { 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k',
-	                                      'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v',
-	                                      'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G',
-	                                      'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R',
-	                                      'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '_', '-' };
+static const char random_name_chars[] = {
+    'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r',
+    's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J',
+    'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '_', '-'};
 
 static const uint8_t size_of_random_name_chars =
     sizeof(random_name_chars) / sizeof(*random_name_chars);
@@ -185,15 +184,15 @@ static const uint8_t size_of_random_name_chars =
 		return SHARED_ALLOCATOR_ERROR();
 	}
 
-	allocator->mmap = (MmapData){ .ptr = ptr, .size = size };
+	allocator->mmap = (MmapData){.ptr = ptr, .size = size};
 
 	FuseSharedState* state = ptr;
-	MemoryBlock rest = { .ptr = ((uint8_t*)ptr) + sizeof(FuseSharedState),
-		                 .size = additional_data_size };
+	MemoryBlock rest = {.ptr = ((uint8_t*)ptr) + sizeof(FuseSharedState),
+	                    .size = additional_data_size};
 
-	FuseSharedMemory memory = { .state = state, .rest = rest };
+	FuseSharedMemory memory = {.state = state, .rest = rest};
 
-	return ((SharedAllocatorResult){ .allocator = allocator, .memory = memory });
+	return ((SharedAllocatorResult){.allocator = allocator, .memory = memory});
 }
 
 #undef FREE_AT_END
@@ -278,15 +277,15 @@ static const uint8_t size_of_random_name_chars =
 		return SHARED_ALLOCATOR_ERROR();
 	}
 
-	allocator->mmap = (MmapData){ .ptr = ptr, .size = size };
+	allocator->mmap = (MmapData){.ptr = ptr, .size = size};
 
 	FuseSharedState* state = ptr;
-	MemoryBlock rest = { .ptr = ((uint8_t*)ptr) + sizeof(FuseSharedState),
-		                 .size = additional_data_size };
+	MemoryBlock rest = {.ptr = ((uint8_t*)ptr) + sizeof(FuseSharedState),
+	                    .size = additional_data_size};
 
-	FuseSharedMemory memory = { .state = state, .rest = rest };
+	FuseSharedMemory memory = {.state = state, .rest = rest};
 
-	return ((SharedAllocatorResult){ .allocator = allocator, .memory = memory });
+	return ((SharedAllocatorResult){.allocator = allocator, .memory = memory});
 }
 
 #undef FREE_AT_END
@@ -773,7 +772,7 @@ static_assert(sizeof(uint64_t) == sizeof(size_t));
 	data->files.data = files;
 
 	TvecResult push_res =
-	    TVEC_PUSH(AllocatedData, allocated_things, (AllocatedData){ .data = files });
+	    TVEC_PUSH(AllocatedData, allocated_things, (AllocatedData){.data = files});
 
 	if(push_res != TvecResultOk) {
 		return TSTR_STATIC_LIT("OOM in additional data allocation");

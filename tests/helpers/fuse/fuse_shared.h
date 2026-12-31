@@ -82,11 +82,11 @@ typedef struct {
 
 typedef ATOMIC(bool) AtomicBool;
 
-GENERATE_VARIANT_ALL_FUSE_STATE()
+GENERATE_VARIANT_ALL_TJSON_HELPERS_TESTS_FUSE_STATE()
 
 typedef struct {
 	pthread_mutex_t mutex;
-	FuseState fuse_state;
+	TjsonHelpersTestsFuseState fuse_state;
 	AtomicBool session_finished;
 } FuseSharedState;
 
@@ -103,9 +103,11 @@ typedef struct {
 	MemoryBlock rest; // is the "FuseStaticData" encoded into a flat array
 } FuseSharedMemory;
 
-[[nodiscard]] bool fuse_shared_state_set_state(FuseSharedState* shared_state, FuseState state);
+[[nodiscard]] bool fuse_shared_state_set_state(FuseSharedState* shared_state,
+                                               TjsonHelpersTestsFuseState state);
 
-[[nodiscard]] bool fuse_shared_state_get_state(FuseSharedState* shared_state, FuseState* state);
+[[nodiscard]] bool fuse_shared_state_get_state(FuseSharedState* shared_state,
+                                               TjsonHelpersTestsFuseState* state);
 
 typedef struct SharedAllocatorImpl SharedAllocator;
 

@@ -9,13 +9,13 @@
 
 typedef struct timespec Time;
 
-#define EMPTY_TIME() ((Time){ .tv_sec = 0, .tv_nsec = 0 })
+#define EMPTY_TIME() ((Time){.tv_sec = 0, .tv_nsec = 0})
 
 typedef struct {
 	Time access_time;
 } FileMetadata;
 
-#define EMPTY_FILE_METADATA() ((FileMetadata){ .access_time = EMPTY_TIME() })
+#define EMPTY_FILE_METADATA() ((FileMetadata){.access_time = EMPTY_TIME()})
 
 typedef struct {
 	FileMetadata* data;
@@ -96,10 +96,10 @@ static void fuse_lowlevel_op_init(RTTIAnnotatedPtr userdata_arg, struct fuse_con
 	assert(metadatas_ptr);
 
 	for(size_t i = 0; i < metadatas_size; ++i) {
-		metadatas_ptr[i] = (FileMetadata){ .access_time = current_time };
+		metadatas_ptr[i] = (FileMetadata){.access_time = current_time};
 	}
 
-	data->metadata = (FileMetadatas){ .data = metadatas_ptr, .size = metadatas_size };
+	data->metadata = (FileMetadatas){.data = metadatas_ptr, .size = metadatas_size};
 
 	data->user_gid = getgid();
 	data->user_uid = getuid();
@@ -358,7 +358,7 @@ static void fuse_lowlevel_op_readdir(fuse_req_t req, fuse_ino_t ino, size_t size
 		dirbuf_add(req, &b, file.name, INO_START_FILES + i);
 	}
 
-	FuseBuffer final_buffer = { .data = b.p, .size = b.size };
+	FuseBuffer final_buffer = {.data = b.p, .size = b.size};
 
 	reply_buf_limited(req, &final_buffer, size, off);
 
@@ -524,52 +524,52 @@ static void fuse_lowlevel_op_lseek(fuse_req_t req, fuse_ino_t ino, off_t off, in
 
 // see: https://libfuse.github.io/doxygen/structfuse__lowlevel__ops.html
 static const struct fuse_lowlevel_ops fuse_lowlevel_operations = {
-	.init = fuse_lowlevel_op_init,
-	.destroy = fuse_lowlevel_op_destroy,
-	.lookup = fuse_lowlevel_op_lookup,
-	// forget,
-	.getattr = fuse_lowlevel_op_getattr,
-	.setattr = fuse_lowlevel_op_setattr,
-	// readlink,
-	// mknod,
-	// mkdir,
-	// unlink,
-	// rmdir,
-	// symlink,
-	// rename,
-	// link,
-	.open = fuse_lowlevel_op_open,
-	.read = fuse_lowlevel_op_read,
-	// write,
-	// flush,
-	// release,
-	// fsync,
-	// opendir,
-	.readdir = fuse_lowlevel_op_readdir,
-	// releasedir,
-	// fsyncdir,
-	// statfs,
-	.setxattr = fuse_lowlevel_op_setxattr,
-	.getxattr = fuse_lowlevel_op_getxattr,
-	// listxattr,
-	.removexattr = fuse_lowlevel_op_removexattr,
-	// access,
-	// create,
-	// getlk,
-	// setlk,
-	// bmap,
-	// ioctl,
-	// poll,
-	// write_buf,
-	// retrieve_reply,
-	// forget_multi,
-	// flock,
-	// fallocate,
-	// readdirplus,
-	// copy_file_range,
-	.lseek = fuse_lowlevel_op_lseek,
-	// tmpfile,
-	// statx,
+    .init = fuse_lowlevel_op_init,
+    .destroy = fuse_lowlevel_op_destroy,
+    .lookup = fuse_lowlevel_op_lookup,
+    // forget,
+    .getattr = fuse_lowlevel_op_getattr,
+    .setattr = fuse_lowlevel_op_setattr,
+    // readlink,
+    // mknod,
+    // mkdir,
+    // unlink,
+    // rmdir,
+    // symlink,
+    // rename,
+    // link,
+    .open = fuse_lowlevel_op_open,
+    .read = fuse_lowlevel_op_read,
+    // write,
+    // flush,
+    // release,
+    // fsync,
+    // opendir,
+    .readdir = fuse_lowlevel_op_readdir,
+    // releasedir,
+    // fsyncdir,
+    // statfs,
+    .setxattr = fuse_lowlevel_op_setxattr,
+    .getxattr = fuse_lowlevel_op_getxattr,
+    // listxattr,
+    .removexattr = fuse_lowlevel_op_removexattr,
+    // access,
+    // create,
+    // getlk,
+    // setlk,
+    // bmap,
+    // ioctl,
+    // poll,
+    // write_buf,
+    // retrieve_reply,
+    // forget_multi,
+    // flock,
+    // fallocate,
+    // readdirplus,
+    // copy_file_range,
+    .lseek = fuse_lowlevel_op_lseek,
+    // tmpfile,
+    // statx,
 };
 
 [[nodiscard]] static struct fuse_session*
@@ -674,7 +674,7 @@ typedef struct {
 	struct fuse_session* session;
 } GlobalSignalState;
 
-static volatile GlobalSignalState g_signal_state = { .old_sa = {}, .session = NULL };
+static volatile GlobalSignalState g_signal_state = {.old_sa = {}, .session = NULL};
 
 // only setting the volatile sig_atomic_t g_signal_received' in here
 static void fuse_exit_signal_received(int signal_number) {
@@ -705,7 +705,7 @@ static void fuse_exit_signal_received(int signal_number) {
 		return false;
 	}
 
-	g_signal_state = (GlobalSignalState){ .old_sa = old_sa, .session = session };
+	g_signal_state = (GlobalSignalState){.old_sa = old_sa, .session = session};
 
 	return true;
 }
@@ -716,7 +716,7 @@ static void remove_signals(void) {
 
 	sigaction(SIGNAL_FOR_FUSE_EXIT_REQUEST, &old_sa, NULL);
 
-	g_signal_state = (GlobalSignalState){ .old_sa = {}, .session = NULL };
+	g_signal_state = (GlobalSignalState){.old_sa = {}, .session = NULL};
 }
 
 // runs on a new thread
@@ -756,7 +756,7 @@ static void remove_signals(void) {
 	argv[0] = strdup("fuse_impl_dummy_argv0");
 	argv[argv_count] = NULL;
 
-	struct fuse_args args = { .argc = (int)argv_count, .argv = argv, .allocated = (int)false };
+	struct fuse_args args = {.argc = (int)argv_count, .argv = argv, .allocated = (int)false};
 
 	struct fuse_session* session = fuse_initialize_impl(data, &args, &error);
 
@@ -767,16 +767,18 @@ static void remove_signals(void) {
 		return PROCESS_ERROR;
 	}
 
-	FuseState state = new_fuse_state_initialized_err(TSTR_STATIC_LIT("Unkown error"));
+	TjsonHelpersTestsFuseState state =
+	    new_tjson_helpers_tests_fuse_state_initialized_err(TSTR_STATIC_LIT("Unkown error"));
 
 	if(session == NULL) {
 		if(tstr_static_is_null(error)) {
-			state = new_fuse_state_initialized_err(TSTR_STATIC_LIT("Unkown error"));
+			state =
+			    new_tjson_helpers_tests_fuse_state_initialized_err(TSTR_STATIC_LIT("Unkown error"));
 		} else {
-			state = new_fuse_state_initialized_err(error);
+			state = new_tjson_helpers_tests_fuse_state_initialized_err(error);
 		}
 	} else {
-		state = new_fuse_state_initialized_ok();
+		state = new_tjson_helpers_tests_fuse_state_initialized_ok();
 	}
 
 	bool state_success = fuse_shared_state_set_state(shared_state, state);

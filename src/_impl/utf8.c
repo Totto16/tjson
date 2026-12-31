@@ -4,12 +4,12 @@
 
 #include "./utf8.h"
 
-NODISCARD Utf8DataResult get_utf8_string(const tstr_view str_view) {
+NODISCARD TjsonHelpersUtf8DataResult get_utf8_string(const tstr_view str_view) {
 
 	utf8proc_int32_t* buffer = TJSON_MALLOC(sizeof(utf8proc_int32_t) * str_view.len);
 
 	if(buffer == NULL) {
-		return new_utf8_data_result_error(TSTR_STATIC_LIT("failed malloc"));
+		return new_tjson_helpers_utf8_data_result_error(TSTR_STATIC_LIT("failed malloc"));
 	}
 
 	const utf8proc_ssize_t result = utf8proc_decompose(
@@ -18,7 +18,8 @@ NODISCARD Utf8DataResult get_utf8_string(const tstr_view str_view) {
 
 	if(result < 0) {
 		TJSON_FREE(buffer);
-		return new_utf8_data_result_error(tstr_static_from_static_cstr(utf8proc_errmsg(result)));
+		return new_tjson_helpers_utf8_data_result_error(
+		    tstr_static_from_static_cstr(utf8proc_errmsg(result)));
 	}
 
 	if(result != (utf8proc_ssize_t)str_view.len) {
@@ -28,17 +29,17 @@ NODISCARD Utf8DataResult get_utf8_string(const tstr_view str_view) {
 
 		if(new_buffer == NULL) {
 			TJSON_FREE(buffer);
-			return new_utf8_data_result_error(TSTR_STATIC_LIT("failed realloc"));
+			return new_tjson_helpers_utf8_data_result_error(TSTR_STATIC_LIT("failed realloc"));
 		}
 		buffer = new_buffer;
 	}
 
 	const Utf8Data utf8_data = {
-		.data = buffer,
-		.size = (size_t)result,
+	    .data = buffer,
+	    .size = (size_t)result,
 	};
 
-	return new_utf8_data_result_ok(utf8_data);
+	return new_tjson_helpers_utf8_data_result_ok(utf8_data);
 }
 
 void free_utf8_data(Utf8Data data) {
