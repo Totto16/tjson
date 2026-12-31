@@ -117,8 +117,8 @@ extern "C" {
 
 #define IMPL_STDERR_LOGGER(format, ...) fprintf(stderr, format, __VA_ARGS__)
 
-#define ZERO_STRUCT(Type) (Type){ 0 }
-#define ZERO_ARRAY() { 0 }
+#define ZERO_STRUCT(Type) (Type){0}
+#define ZERO_ARRAY() {0}
 
 // NOTE: these are used for surpressing the clang-tidy error "totto-use-fixed-width-types-var"
 // in places, where we interface with libc, it is intentional, that this check doesn't resolves

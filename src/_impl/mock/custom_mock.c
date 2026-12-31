@@ -27,9 +27,9 @@
 	    CUSTOM_MOCK_STRUCT_STATE_GLOBAL_NAME(/*NOLINT(cppcoreguidelines-avoid-non-const-global-variables)*/ \
 	                                         name) = { \
 \
-		    .wrapped_fn_ptr = NULL, \
-		    .call_count = 0, \
-	    }; \
+	        .wrapped_fn_ptr = NULL, \
+	        .call_count = 0, \
+	}; \
 \
 	return_type CUSTOM_MOCK_REAL_NAME(name) params; /*NOLINT(bugprone-macro-parentheses)*/ \
 \
@@ -57,13 +57,13 @@
 		} \
 \
 		CUSTOM_MOCK_STRUCT_STATE_GLOBAL_NAME(name) = \
-		    (CUSTOM_MOCK_STRUCT_STATE_IMPL_NAME(name)){ .wrapped_fn_ptr = fun, .call_count = 0 }; \
+		    (CUSTOM_MOCK_STRUCT_STATE_IMPL_NAME(name)){.wrapped_fn_ptr = fun, .call_count = 0}; \
 		return true; \
 	} \
 \
 	void CUSTOM_MOCK_WRAP_NAME_UNWRAP(name)(void) { \
 		CUSTOM_MOCK_STRUCT_STATE_GLOBAL_NAME(name) = \
-		    (CUSTOM_MOCK_STRUCT_STATE_IMPL_NAME(name)){ .wrapped_fn_ptr = NULL, .call_count = 0 }; \
+		    (CUSTOM_MOCK_STRUCT_STATE_IMPL_NAME(name)){.wrapped_fn_ptr = NULL, .call_count = 0}; \
 	} \
 \
 	size_t CUSTOM_MOCK_WRAP_COUNT_NAME(name)(void) { \
@@ -129,9 +129,9 @@ typedef struct {
 [[maybe_unused]] static CUSTOM_MOCK_STRUCT_STATE_IMPL_NAME(open)
     CUSTOM_MOCK_STRUCT_STATE_GLOBAL_NAME(/*NOLINT(cppcoreguidelines-avoid-non-const-global-variables)*/
                                          open) = {
-	    .wrapped_fn_ptr = NULL,
-	    .call_count = 0,
-    };
+        .wrapped_fn_ptr = NULL,
+        .call_count = 0,
+};
 
 int CUSTOM_MOCK_REAL_NAME(open)(const char* path, int flags, ...);
 
@@ -183,13 +183,13 @@ bool CUSTOM_MOCK_WRAP_NAME_WRAP(open)(open_function_type fun) {
 	}
 
 	CUSTOM_MOCK_STRUCT_STATE_GLOBAL_NAME(open) =
-	    (CUSTOM_MOCK_STRUCT_STATE_IMPL_NAME(open)){ .wrapped_fn_ptr = fun, .call_count = 0 };
+	    (CUSTOM_MOCK_STRUCT_STATE_IMPL_NAME(open)){.wrapped_fn_ptr = fun, .call_count = 0};
 	return true;
 }
 
 void CUSTOM_MOCK_WRAP_NAME_UNWRAP(open)(void) {
 	CUSTOM_MOCK_STRUCT_STATE_GLOBAL_NAME(open) =
-	    (CUSTOM_MOCK_STRUCT_STATE_IMPL_NAME(open)){ .wrapped_fn_ptr = NULL, .call_count = 0 };
+	    (CUSTOM_MOCK_STRUCT_STATE_IMPL_NAME(open)){.wrapped_fn_ptr = NULL, .call_count = 0};
 }
 
 size_t CUSTOM_MOCK_WRAP_COUNT_NAME(open)(void) {
@@ -206,9 +206,9 @@ typedef struct {
 [[maybe_unused]] static CUSTOM_MOCK_STRUCT_STATE_IMPL_NAME(open64)
     CUSTOM_MOCK_STRUCT_STATE_GLOBAL_NAME(/*NOLINT(cppcoreguidelines-avoid-non-const-global-variables)*/
                                          open64) = {
-	    .wrapped_fn_ptr = NULL,
-	    .call_count = 0,
-    };
+        .wrapped_fn_ptr = NULL,
+        .call_count = 0,
+};
 
 int CUSTOM_MOCK_REAL_NAME(open64)(const char* path, int flags, ...);
 
@@ -260,13 +260,13 @@ bool CUSTOM_MOCK_WRAP_NAME_WRAP(open64)(open64_function_type fun) {
 	}
 
 	CUSTOM_MOCK_STRUCT_STATE_GLOBAL_NAME(open64) =
-	    (CUSTOM_MOCK_STRUCT_STATE_IMPL_NAME(open64)){ .wrapped_fn_ptr = fun, .call_count = 0 };
+	    (CUSTOM_MOCK_STRUCT_STATE_IMPL_NAME(open64)){.wrapped_fn_ptr = fun, .call_count = 0};
 	return true;
 }
 
 void CUSTOM_MOCK_WRAP_NAME_UNWRAP(open64)(void) {
 	CUSTOM_MOCK_STRUCT_STATE_GLOBAL_NAME(open64) =
-	    (CUSTOM_MOCK_STRUCT_STATE_IMPL_NAME(open64)){ .wrapped_fn_ptr = NULL, .call_count = 0 };
+	    (CUSTOM_MOCK_STRUCT_STATE_IMPL_NAME(open64)){.wrapped_fn_ptr = NULL, .call_count = 0};
 }
 
 size_t CUSTOM_MOCK_WRAP_COUNT_NAME(open64)(void) {

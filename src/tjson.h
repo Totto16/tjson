@@ -31,10 +31,10 @@
 
 	#if defined(__cplusplus)
 		#define TJSON_MOVE_EXTENDED(Type, Typename, val) \
-			(TJSON_MOVE_TYPE_NAME_FOR(Typename){ .__moved_impl = &(val) })
+			(TJSON_MOVE_TYPE_NAME_FOR(Typename){.__moved_impl = &(val)})
 	#else
 		#define TJSON_MOVE_EXTENDED(Type, Typename, val) \
-			((struct TJSON_MOVE_TYPE_NAME_FOR(Typename)){ .__moved_impl = &(val) })
+			((struct TJSON_MOVE_TYPE_NAME_FOR(Typename)){.__moved_impl = &(val)})
 	#endif
 
 	#define TJSON_GET_MOVED_VALUE(val) ((val).__moved_impl)

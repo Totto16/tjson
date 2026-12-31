@@ -216,13 +216,12 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonValue \
 	new_json_value_object(JsonObject* const obj) { \
 		return (JsonValue){ \
-			._variant_tag_for_json_value_tag_member = JsonValueTypeObject, \
-			._variant_data_for_json_value_data_member = \
-			    (_AnonymousUnionForVariantJsonValueImpl_DONT_USE){ \
-			        .object = \
-			            (_variant_impl_unnamed_struct_for_variant_json_value_id_0_name_object_impl_){ \
-			                .obj = obj } } \
-		}; \
+		    ._variant_tag_for_json_value_tag_member = JsonValueTypeObject, \
+		    ._variant_data_for_json_value_data_member = \
+		        (_AnonymousUnionForVariantJsonValueImpl_DONT_USE){ \
+		            .object = \
+		                (_variant_impl_unnamed_struct_for_variant_json_value_id_0_name_object_impl_){ \
+		                    .obj = obj}}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD \
@@ -252,13 +251,12 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonValue \
 	new_json_value_array(JsonArray* const arr) { \
 		return (JsonValue){ \
-			._variant_tag_for_json_value_tag_member = JsonValueTypeArray, \
-			._variant_data_for_json_value_data_member = \
-			    (_AnonymousUnionForVariantJsonValueImpl_DONT_USE){ \
-			        .array = \
-			            (_variant_impl_unnamed_struct_for_variant_json_value_id_1_name_array_impl_){ \
-			                .arr = arr } } \
-		}; \
+		    ._variant_tag_for_json_value_tag_member = JsonValueTypeArray, \
+		    ._variant_data_for_json_value_data_member = \
+		        (_AnonymousUnionForVariantJsonValueImpl_DONT_USE){ \
+		            .array = \
+		                (_variant_impl_unnamed_struct_for_variant_json_value_id_1_name_array_impl_){ \
+		                    .arr = arr}}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD \
@@ -287,10 +285,10 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonValue \
 	new_json_value_number(JsonNumber const value) { \
-		return (JsonValue){ ._variant_tag_for_json_value_tag_member = JsonValueTypeNumber, \
-			                ._variant_data_for_json_value_data_member = \
-			                    (_AnonymousUnionForVariantJsonValueImpl_DONT_USE){ .number = \
-			                                                                           value } }; \
+		return (JsonValue){ \
+		    ._variant_tag_for_json_value_tag_member = JsonValueTypeNumber, \
+		    ._variant_data_for_json_value_data_member = \
+		        (_AnonymousUnionForVariantJsonValueImpl_DONT_USE){.number = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonNumber \
@@ -316,10 +314,10 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonValue \
 	new_json_value_string(JsonString* const value) { \
-		return (JsonValue){ ._variant_tag_for_json_value_tag_member = JsonValueTypeString, \
-			                ._variant_data_for_json_value_data_member = \
-			                    (_AnonymousUnionForVariantJsonValueImpl_DONT_USE){ .string = \
-			                                                                           value } }; \
+		return (JsonValue){ \
+		    ._variant_tag_for_json_value_tag_member = JsonValueTypeString, \
+		    ._variant_data_for_json_value_data_member = \
+		        (_AnonymousUnionForVariantJsonValueImpl_DONT_USE){.string = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonString* \
@@ -345,10 +343,10 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonValue \
 	new_json_value_boolean(JsonBoolean const value) { \
-		return (JsonValue){ ._variant_tag_for_json_value_tag_member = JsonValueTypeBoolean, \
-			                ._variant_data_for_json_value_data_member = \
-			                    (_AnonymousUnionForVariantJsonValueImpl_DONT_USE){ .boolean = \
-			                                                                           value } }; \
+		return (JsonValue){ \
+		    ._variant_tag_for_json_value_tag_member = JsonValueTypeBoolean, \
+		    ._variant_data_for_json_value_data_member = \
+		        (_AnonymousUnionForVariantJsonValueImpl_DONT_USE){.boolean = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonBoolean \
@@ -374,9 +372,9 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonValue \
 	new_json_value_null(void) { \
-		return (JsonValue){ ._variant_tag_for_json_value_tag_member = JsonValueTypeNull, \
-			                ._variant_data_for_json_value_data_member = \
-			                    (_AnonymousUnionForVariantJsonValueImpl_DONT_USE){} }; \
+		return (JsonValue){._variant_tag_for_json_value_tag_member = JsonValueTypeNull, \
+		                   ._variant_data_for_json_value_data_member = \
+		                       (_AnonymousUnionForVariantJsonValueImpl_DONT_USE){}}; \
 	} \
 \
 	_Pragma("GCC poison _impl_get_state_string_for_variant_json_value") \
@@ -1443,10 +1441,9 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonParseResult \
 	new_json_parse_result_ok(JsonValue const value) { \
 		return (JsonParseResult){ \
-			._variant_tag_for_json_parse_result_tag_member = JsonParseResultTypeOk, \
-			._variant_data_for_json_parse_result_data_member = \
-			    (_AnonymousUnionForVariantJsonParseResultImpl_DONT_USE){ .ok = value } \
-		}; \
+		    ._variant_tag_for_json_parse_result_tag_member = JsonParseResultTypeOk, \
+		    ._variant_data_for_json_parse_result_data_member = \
+		        (_AnonymousUnionForVariantJsonParseResultImpl_DONT_USE){.ok = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonValue \
@@ -1473,10 +1470,9 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonParseResult \
 	new_json_parse_result_error(JsonError const value) { \
 		return (JsonParseResult){ \
-			._variant_tag_for_json_parse_result_tag_member = JsonParseResultTypeError, \
-			._variant_data_for_json_parse_result_data_member = \
-			    (_AnonymousUnionForVariantJsonParseResultImpl_DONT_USE){ .error = value } \
-		}; \
+		    ._variant_tag_for_json_parse_result_tag_member = JsonParseResultTypeError, \
+		    ._variant_data_for_json_parse_result_data_member = \
+		        (_AnonymousUnionForVariantJsonParseResultImpl_DONT_USE){.error = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonError \
@@ -2040,10 +2036,10 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonSource \
 	new_json_source_file(JsonFileSource const value) { \
-		return (JsonSource){ ._variant_tag_for_json_source_tag_member = JsonSourceTypeFile, \
-			                 ._variant_data_for_json_source_data_member = \
-			                     (_AnonymousUnionForVariantJsonSourceImpl_DONT_USE){ \
-			                         .file = value } }; \
+		return (JsonSource){ \
+		    ._variant_tag_for_json_source_tag_member = JsonSourceTypeFile, \
+		    ._variant_data_for_json_source_data_member = \
+		        (_AnonymousUnionForVariantJsonSourceImpl_DONT_USE){.file = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonFileSource \
@@ -2069,10 +2065,10 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonSource \
 	new_json_source_string(JsonStringSource const value) { \
-		return (JsonSource){ ._variant_tag_for_json_source_tag_member = JsonSourceTypeString, \
-			                 ._variant_data_for_json_source_data_member = \
-			                     (_AnonymousUnionForVariantJsonSourceImpl_DONT_USE){ \
-			                         .string = value } }; \
+		return (JsonSource){ \
+		    ._variant_tag_for_json_source_tag_member = JsonSourceTypeString, \
+		    ._variant_data_for_json_source_data_member = \
+		        (_AnonymousUnionForVariantJsonSourceImpl_DONT_USE){.string = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonStringSource \
@@ -2618,13 +2614,12 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonSchema \
 	new_json_schema_object(JsonSchemaObject* const obj) { \
 		return (JsonSchema){ \
-			._variant_tag_for_json_schema_tag_member = JsonSchemaTypeObject, \
-			._variant_data_for_json_schema_data_member = \
-			    (_AnonymousUnionForVariantJsonSchemaImpl_DONT_USE){ \
-			        .object = \
-			            (_variant_impl_unnamed_struct_for_variant_json_schema_id_2_name_object_impl_){ \
-			                .obj = obj } } \
-		}; \
+		    ._variant_tag_for_json_schema_tag_member = JsonSchemaTypeObject, \
+		    ._variant_data_for_json_schema_data_member = \
+		        (_AnonymousUnionForVariantJsonSchemaImpl_DONT_USE){ \
+		            .object = \
+		                (_variant_impl_unnamed_struct_for_variant_json_schema_id_2_name_object_impl_){ \
+		                    .obj = obj}}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD \
@@ -2654,13 +2649,12 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonSchema \
 	new_json_schema_array(JsonSchemaArray* const arr) { \
 		return (JsonSchema){ \
-			._variant_tag_for_json_schema_tag_member = JsonSchemaTypeArray, \
-			._variant_data_for_json_schema_data_member = \
-			    (_AnonymousUnionForVariantJsonSchemaImpl_DONT_USE){ \
-			        .array = \
-			            (_variant_impl_unnamed_struct_for_variant_json_schema_id_3_name_array_impl_){ \
-			                .arr = arr } } \
-		}; \
+		    ._variant_tag_for_json_schema_tag_member = JsonSchemaTypeArray, \
+		    ._variant_data_for_json_schema_data_member = \
+		        (_AnonymousUnionForVariantJsonSchemaImpl_DONT_USE){ \
+		            .array = \
+		                (_variant_impl_unnamed_struct_for_variant_json_schema_id_3_name_array_impl_){ \
+		                    .arr = arr}}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD \
@@ -2689,21 +2683,20 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonSchema \
 	new_json_schema_number(void) { \
-		return (JsonSchema){ ._variant_tag_for_json_schema_tag_member = JsonSchemaTypeNumber, \
-			                 ._variant_data_for_json_schema_data_member = \
-			                     (_AnonymousUnionForVariantJsonSchemaImpl_DONT_USE){} }; \
+		return (JsonSchema){._variant_tag_for_json_schema_tag_member = JsonSchemaTypeNumber, \
+		                    ._variant_data_for_json_schema_data_member = \
+		                        (_AnonymousUnionForVariantJsonSchemaImpl_DONT_USE){}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonSchema \
 	new_json_schema_string(JsonSchemaString* const str) { \
 		return (JsonSchema){ \
-			._variant_tag_for_json_schema_tag_member = JsonSchemaTypeString, \
-			._variant_data_for_json_schema_data_member = \
-			    (_AnonymousUnionForVariantJsonSchemaImpl_DONT_USE){ \
-			        .string = \
-			            (_variant_impl_unnamed_struct_for_variant_json_schema_id_4_name_string_impl_){ \
-			                .str = str } } \
-		}; \
+		    ._variant_tag_for_json_schema_tag_member = JsonSchemaTypeString, \
+		    ._variant_data_for_json_schema_data_member = \
+		        (_AnonymousUnionForVariantJsonSchemaImpl_DONT_USE){ \
+		            .string = \
+		                (_variant_impl_unnamed_struct_for_variant_json_schema_id_4_name_string_impl_){ \
+		                    .str = str}}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD \
@@ -2732,28 +2725,27 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonSchema \
 	new_json_schema_boolean(void) { \
-		return (JsonSchema){ ._variant_tag_for_json_schema_tag_member = JsonSchemaTypeBoolean, \
-			                 ._variant_data_for_json_schema_data_member = \
-			                     (_AnonymousUnionForVariantJsonSchemaImpl_DONT_USE){} }; \
+		return (JsonSchema){._variant_tag_for_json_schema_tag_member = JsonSchemaTypeBoolean, \
+		                    ._variant_data_for_json_schema_data_member = \
+		                        (_AnonymousUnionForVariantJsonSchemaImpl_DONT_USE){}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonSchema \
 	new_json_schema_null(void) { \
-		return (JsonSchema){ ._variant_tag_for_json_schema_tag_member = JsonSchemaTypeNull, \
-			                 ._variant_data_for_json_schema_data_member = \
-			                     (_AnonymousUnionForVariantJsonSchemaImpl_DONT_USE){} }; \
+		return (JsonSchema){._variant_tag_for_json_schema_tag_member = JsonSchemaTypeNull, \
+		                    ._variant_data_for_json_schema_data_member = \
+		                        (_AnonymousUnionForVariantJsonSchemaImpl_DONT_USE){}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonSchema \
 	new_json_schema_one_of(JsonSchemaOneOf* const one_of) { \
 		return (JsonSchema){ \
-			._variant_tag_for_json_schema_tag_member = JsonSchemaTypeOneOf, \
-			._variant_data_for_json_schema_data_member = \
-			    (_AnonymousUnionForVariantJsonSchemaImpl_DONT_USE){ \
-			        .one_of = \
-			            (_variant_impl_unnamed_struct_for_variant_json_schema_id_5_name_one_of_impl_){ \
-			                .one_of = one_of } } \
-		}; \
+		    ._variant_tag_for_json_schema_tag_member = JsonSchemaTypeOneOf, \
+		    ._variant_data_for_json_schema_data_member = \
+		        (_AnonymousUnionForVariantJsonSchemaImpl_DONT_USE){ \
+		            .one_of = \
+		                (_variant_impl_unnamed_struct_for_variant_json_schema_id_5_name_one_of_impl_){ \
+		                    .one_of = one_of}}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD \
@@ -2783,13 +2775,12 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonSchema \
 	new_json_schema_literal(JsonSchemaLiteral* const lit) { \
 		return (JsonSchema){ \
-			._variant_tag_for_json_schema_tag_member = JsonSchemaTypeLiteral, \
-			._variant_data_for_json_schema_data_member = \
-			    (_AnonymousUnionForVariantJsonSchemaImpl_DONT_USE){ \
-			        .literal = \
-			            (_variant_impl_unnamed_struct_for_variant_json_schema_id_6_name_literal_impl_){ \
-			                .lit = lit } } \
-		}; \
+		    ._variant_tag_for_json_schema_tag_member = JsonSchemaTypeLiteral, \
+		    ._variant_data_for_json_schema_data_member = \
+		        (_AnonymousUnionForVariantJsonSchemaImpl_DONT_USE){ \
+		            .literal = \
+		                (_variant_impl_unnamed_struct_for_variant_json_schema_id_6_name_literal_impl_){ \
+		                    .lit = lit}}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD \
@@ -3974,32 +3965,29 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonIterateValue \
 	new_json_iterate_value_object_start(void) { \
-		return (JsonIterateValue){ \
-			._variant_tag_for_json_iterate_value_tag_member = JsonIterateValueTypeObjectStart, \
-			._variant_data_for_json_iterate_value_data_member = \
-			    (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){} \
-		}; \
+		return (JsonIterateValue){._variant_tag_for_json_iterate_value_tag_member = \
+		                              JsonIterateValueTypeObjectStart, \
+		                          ._variant_data_for_json_iterate_value_data_member = \
+		                              (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonIterateValue \
 	new_json_iterate_value_object_end(void) { \
-		return (JsonIterateValue){ \
-			._variant_tag_for_json_iterate_value_tag_member = JsonIterateValueTypeObjectEnd, \
-			._variant_data_for_json_iterate_value_data_member = \
-			    (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){} \
-		}; \
+		return (JsonIterateValue){._variant_tag_for_json_iterate_value_tag_member = \
+		                              JsonIterateValueTypeObjectEnd, \
+		                          ._variant_data_for_json_iterate_value_data_member = \
+		                              (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonIterateValue \
 	new_json_iterate_value_object_entry(JsonIterateObjectEntry const entry) { \
 		return (JsonIterateValue){ \
-			._variant_tag_for_json_iterate_value_tag_member = JsonIterateValueTypeObjectEntry, \
-			._variant_data_for_json_iterate_value_data_member = \
-			    (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){ \
-			        .object_entry = \
-			            (_variant_impl_unnamed_struct_for_variant_json_iterate_value_id_7_name_object_entry_impl_){ \
-			                .entry = entry } } \
-		}; \
+		    ._variant_tag_for_json_iterate_value_tag_member = JsonIterateValueTypeObjectEntry, \
+		    ._variant_data_for_json_iterate_value_data_member = \
+		        (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){ \
+		            .object_entry = \
+		                (_variant_impl_unnamed_struct_for_variant_json_iterate_value_id_7_name_object_entry_impl_){ \
+		                    .entry = entry}}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD \
@@ -4032,32 +4020,29 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonIterateValue \
 	new_json_iterate_value_array_start(void) { \
-		return (JsonIterateValue){ \
-			._variant_tag_for_json_iterate_value_tag_member = JsonIterateValueTypeArrayStart, \
-			._variant_data_for_json_iterate_value_data_member = \
-			    (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){} \
-		}; \
+		return (JsonIterateValue){._variant_tag_for_json_iterate_value_tag_member = \
+		                              JsonIterateValueTypeArrayStart, \
+		                          ._variant_data_for_json_iterate_value_data_member = \
+		                              (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonIterateValue \
 	new_json_iterate_value_array_end(void) { \
-		return (JsonIterateValue){ \
-			._variant_tag_for_json_iterate_value_tag_member = JsonIterateValueTypeArrayEnd, \
-			._variant_data_for_json_iterate_value_data_member = \
-			    (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){} \
-		}; \
+		return (JsonIterateValue){._variant_tag_for_json_iterate_value_tag_member = \
+		                              JsonIterateValueTypeArrayEnd, \
+		                          ._variant_data_for_json_iterate_value_data_member = \
+		                              (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonIterateValue \
 	new_json_iterate_value_array_push(JsonIterateArrayEntry const entry) { \
 		return (JsonIterateValue){ \
-			._variant_tag_for_json_iterate_value_tag_member = JsonIterateValueTypeArrayPush, \
-			._variant_data_for_json_iterate_value_data_member = \
-			    (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){ \
-			        .array_push = \
-			            (_variant_impl_unnamed_struct_for_variant_json_iterate_value_id_8_name_array_push_impl_){ \
-			                .entry = entry } } \
-		}; \
+		    ._variant_tag_for_json_iterate_value_tag_member = JsonIterateValueTypeArrayPush, \
+		    ._variant_data_for_json_iterate_value_data_member = \
+		        (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){ \
+		            .array_push = \
+		                (_variant_impl_unnamed_struct_for_variant_json_iterate_value_id_8_name_array_push_impl_){ \
+		                    .entry = entry}}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD \
@@ -4090,10 +4075,9 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonIterateValue \
 	new_json_iterate_value_number(JsonNumber const value) { \
 		return (JsonIterateValue){ \
-			._variant_tag_for_json_iterate_value_tag_member = JsonIterateValueTypeNumber, \
-			._variant_data_for_json_iterate_value_data_member = \
-			    (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){ .number = value } \
-		}; \
+		    ._variant_tag_for_json_iterate_value_tag_member = JsonIterateValueTypeNumber, \
+		    ._variant_data_for_json_iterate_value_data_member = \
+		        (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){.number = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonNumber \
@@ -4123,10 +4107,9 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonIterateValue \
 	new_json_iterate_value_string(JsonString* const value) { \
 		return (JsonIterateValue){ \
-			._variant_tag_for_json_iterate_value_tag_member = JsonIterateValueTypeString, \
-			._variant_data_for_json_iterate_value_data_member = \
-			    (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){ .string = value } \
-		}; \
+		    ._variant_tag_for_json_iterate_value_tag_member = JsonIterateValueTypeString, \
+		    ._variant_data_for_json_iterate_value_data_member = \
+		        (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){.string = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonString* \
@@ -4156,10 +4139,9 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonIterateValue \
 	new_json_iterate_value_boolean(JsonBoolean const value) { \
 		return (JsonIterateValue){ \
-			._variant_tag_for_json_iterate_value_tag_member = JsonIterateValueTypeBoolean, \
-			._variant_data_for_json_iterate_value_data_member = \
-			    (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){ .boolean = value } \
-		}; \
+		    ._variant_tag_for_json_iterate_value_tag_member = JsonIterateValueTypeBoolean, \
+		    ._variant_data_for_json_iterate_value_data_member = \
+		        (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){.boolean = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonBoolean \
@@ -4188,11 +4170,10 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonIterateValue \
 	new_json_iterate_value_null(void) { \
-		return (JsonIterateValue){ \
-			._variant_tag_for_json_iterate_value_tag_member = JsonIterateValueTypeNull, \
-			._variant_data_for_json_iterate_value_data_member = \
-			    (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){} \
-		}; \
+		return (JsonIterateValue){._variant_tag_for_json_iterate_value_tag_member = \
+		                              JsonIterateValueTypeNull, \
+		                          ._variant_data_for_json_iterate_value_data_member = \
+		                              (_AnonymousUnionForVariantJsonIterateValueImpl_DONT_USE){}}; \
 	} \
 \
 	_Pragma("GCC poison _impl_get_state_string_for_variant_json_iterate_value") \
@@ -5639,10 +5620,9 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonIterateResult \
 	new_json_iterate_result_ok(RTTIAnnotatedValue const value) { \
 		return (JsonIterateResult){ \
-			._variant_tag_for_json_iterate_result_tag_member = JsonIterateResultTypeOk, \
-			._variant_data_for_json_iterate_result_data_member = \
-			    (_AnonymousUnionForVariantJsonIterateResultImpl_DONT_USE){ .ok = value } \
-		}; \
+		    ._variant_tag_for_json_iterate_result_tag_member = JsonIterateResultTypeOk, \
+		    ._variant_data_for_json_iterate_result_data_member = \
+		        (_AnonymousUnionForVariantJsonIterateResultImpl_DONT_USE){.ok = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline RTTIAnnotatedValue \
@@ -5672,13 +5652,12 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonIterateResult \
 	new_json_iterate_result_error(JsonIterateError const error) { \
 		return (JsonIterateResult){ \
-			._variant_tag_for_json_iterate_result_tag_member = JsonIterateResultTypeError, \
-			._variant_data_for_json_iterate_result_data_member = \
-			    (_AnonymousUnionForVariantJsonIterateResultImpl_DONT_USE){ \
-			        .error = \
-			            (_variant_impl_unnamed_struct_for_variant_json_iterate_result_id_9_name_error_impl_){ \
-			                .error = error } } \
-		}; \
+		    ._variant_tag_for_json_iterate_result_tag_member = JsonIterateResultTypeError, \
+		    ._variant_data_for_json_iterate_result_data_member = \
+		        (_AnonymousUnionForVariantJsonIterateResultImpl_DONT_USE){ \
+		            .error = \
+		                (_variant_impl_unnamed_struct_for_variant_json_iterate_result_id_9_name_error_impl_){ \
+		                    .error = error}}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD \
@@ -6300,10 +6279,9 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonPathSegment \
 	new_json_path_segment_object_key(JsonPathSegmentObjectKey const value) { \
 		return (JsonPathSegment){ \
-			._variant_tag_for_json_path_segment_tag_member = JsonPathSegmentTypeObjectKey, \
-			._variant_data_for_json_path_segment_data_member = \
-			    (_AnonymousUnionForVariantJsonPathSegmentImpl_DONT_USE){ .object_key = value } \
-		}; \
+		    ._variant_tag_for_json_path_segment_tag_member = JsonPathSegmentTypeObjectKey, \
+		    ._variant_data_for_json_path_segment_data_member = \
+		        (_AnonymousUnionForVariantJsonPathSegmentImpl_DONT_USE){.object_key = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonPathSegmentObjectKey \
@@ -6334,13 +6312,12 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonPathSegment \
 	new_json_path_segment_array_index(size_t const index) { \
 		return (JsonPathSegment){ \
-			._variant_tag_for_json_path_segment_tag_member = JsonPathSegmentTypeArrayIndex, \
-			._variant_data_for_json_path_segment_data_member = \
-			    (_AnonymousUnionForVariantJsonPathSegmentImpl_DONT_USE){ \
-			        .array_index = \
-			            (_variant_impl_unnamed_struct_for_variant_json_path_segment_id_10_name_array_index_impl_){ \
-			                .index = index } } \
-		}; \
+		    ._variant_tag_for_json_path_segment_tag_member = JsonPathSegmentTypeArrayIndex, \
+		    ._variant_data_for_json_path_segment_data_member = \
+		        (_AnonymousUnionForVariantJsonPathSegmentImpl_DONT_USE){ \
+		            .array_index = \
+		                (_variant_impl_unnamed_struct_for_variant_json_path_segment_id_10_name_array_index_impl_){ \
+		                    .index = index}}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD \
@@ -6968,10 +6945,9 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonSchemaAddResult \
 	new_json_schema_add_result_ok(JsonDefId const value) { \
 		return (JsonSchemaAddResult){ \
-			._variant_tag_for_json_schema_add_result_tag_member = JsonSchemaAddResultTypeOk, \
-			._variant_data_for_json_schema_add_result_data_member = \
-			    (_AnonymousUnionForVariantJsonSchemaAddResultImpl_DONT_USE){ .ok = value } \
-		}; \
+		    ._variant_tag_for_json_schema_add_result_tag_member = JsonSchemaAddResultTypeOk, \
+		    ._variant_data_for_json_schema_add_result_data_member = \
+		        (_AnonymousUnionForVariantJsonSchemaAddResultImpl_DONT_USE){.ok = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonDefId \
@@ -7001,10 +6977,9 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonSchemaAddResult \
 	new_json_schema_add_result_error(tstr_static const value) { \
 		return (JsonSchemaAddResult){ \
-			._variant_tag_for_json_schema_add_result_tag_member = JsonSchemaAddResultTypeError, \
-			._variant_data_for_json_schema_add_result_data_member = \
-			    (_AnonymousUnionForVariantJsonSchemaAddResultImpl_DONT_USE){ .error = value } \
-		}; \
+		    ._variant_tag_for_json_schema_add_result_tag_member = JsonSchemaAddResultTypeError, \
+		    ._variant_data_for_json_schema_add_result_data_member = \
+		        (_AnonymousUnionForVariantJsonSchemaAddResultImpl_DONT_USE){.error = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline tstr_static \
@@ -7639,10 +7614,9 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline Utf8NextCharResult \
 	new_utf8_next_char_result_ok(Utf8Codepoint const value) { \
 		return (Utf8NextCharResult){ \
-			._variant_tag_for_utf8_next_char_result_tag_member = Utf8NextCharResultTypeOk, \
-			._variant_data_for_utf8_next_char_result_data_member = \
-			    (_AnonymousUnionForVariantUtf8NextCharResultImpl_DONT_USE){ .ok = value } \
-		}; \
+		    ._variant_tag_for_utf8_next_char_result_tag_member = Utf8NextCharResultTypeOk, \
+		    ._variant_data_for_utf8_next_char_result_data_member = \
+		        (_AnonymousUnionForVariantUtf8NextCharResultImpl_DONT_USE){.ok = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline Utf8Codepoint \
@@ -7672,10 +7646,9 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline Utf8NextCharResult \
 	new_utf8_next_char_result_error(JsonError const value) { \
 		return (Utf8NextCharResult){ \
-			._variant_tag_for_utf8_next_char_result_tag_member = Utf8NextCharResultTypeError, \
-			._variant_data_for_utf8_next_char_result_data_member = \
-			    (_AnonymousUnionForVariantUtf8NextCharResultImpl_DONT_USE){ .error = value } \
-		}; \
+		    ._variant_tag_for_utf8_next_char_result_tag_member = Utf8NextCharResultTypeError, \
+		    ._variant_data_for_utf8_next_char_result_data_member = \
+		        (_AnonymousUnionForVariantUtf8NextCharResultImpl_DONT_USE){.error = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonError \
@@ -8310,13 +8283,12 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline ReadFileResult \
 	new_read_file_result_ok(tstr const file) { \
 		return (ReadFileResult){ \
-			._variant_tag_for_read_file_result_tag_member = ReadFileResultTypeOk, \
-			._variant_data_for_read_file_result_data_member = \
-			    (_AnonymousUnionForVariantReadFileResultImpl_DONT_USE){ \
-			        .ok = \
-			            (_variant_impl_unnamed_struct_for_variant_read_file_result_id_11_name_ok_impl_){ \
-			                .file = file } } \
-		}; \
+		    ._variant_tag_for_read_file_result_tag_member = ReadFileResultTypeOk, \
+		    ._variant_data_for_read_file_result_data_member = \
+		        (_AnonymousUnionForVariantReadFileResultImpl_DONT_USE){ \
+		            .ok = \
+		                (_variant_impl_unnamed_struct_for_variant_read_file_result_id_11_name_ok_impl_){ \
+		                    .file = file}}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD \
@@ -8346,13 +8318,12 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline ReadFileResult \
 	new_read_file_result_error(tstr_static const error) { \
 		return (ReadFileResult){ \
-			._variant_tag_for_read_file_result_tag_member = ReadFileResultTypeError, \
-			._variant_data_for_read_file_result_data_member = \
-			    (_AnonymousUnionForVariantReadFileResultImpl_DONT_USE){ \
-			        .error = \
-			            (_variant_impl_unnamed_struct_for_variant_read_file_result_id_12_name_error_impl_){ \
-			                .error = error } } \
-		}; \
+		    ._variant_tag_for_read_file_result_tag_member = ReadFileResultTypeError, \
+		    ._variant_data_for_read_file_result_data_member = \
+		        (_AnonymousUnionForVariantReadFileResultImpl_DONT_USE){ \
+		            .error = \
+		                (_variant_impl_unnamed_struct_for_variant_read_file_result_id_12_name_error_impl_){ \
+		                    .error = error}}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD \
@@ -8927,10 +8898,9 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline SimpleRegexResult \
 	new_simple_regex_result_ok(SimpleRegex const value) { \
 		return (SimpleRegexResult){ \
-			._variant_tag_for_simple_regex_result_tag_member = SimpleRegexResultTypeOk, \
-			._variant_data_for_simple_regex_result_data_member = \
-			    (_AnonymousUnionForVariantSimpleRegexResultImpl_DONT_USE){ .ok = value } \
-		}; \
+		    ._variant_tag_for_simple_regex_result_tag_member = SimpleRegexResultTypeOk, \
+		    ._variant_data_for_simple_regex_result_data_member = \
+		        (_AnonymousUnionForVariantSimpleRegexResultImpl_DONT_USE){.ok = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline SimpleRegex \
@@ -8960,10 +8930,9 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline SimpleRegexResult \
 	new_simple_regex_result_error(tstr const value) { \
 		return (SimpleRegexResult){ \
-			._variant_tag_for_simple_regex_result_tag_member = SimpleRegexResultTypeError, \
-			._variant_data_for_simple_regex_result_data_member = \
-			    (_AnonymousUnionForVariantSimpleRegexResultImpl_DONT_USE){ .error = value } \
-		}; \
+		    ._variant_tag_for_simple_regex_result_tag_member = SimpleRegexResultTypeError, \
+		    ._variant_data_for_simple_regex_result_data_member = \
+		        (_AnonymousUnionForVariantSimpleRegexResultImpl_DONT_USE){.error = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline tstr \
@@ -9567,10 +9536,9 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline Utf8DataResult \
 	new_utf8_data_result_ok(Utf8Data const value) { \
 		return (Utf8DataResult){ \
-			._variant_tag_for_utf8_data_result_tag_member = Utf8DataResultTypeOk, \
-			._variant_data_for_utf8_data_result_data_member = \
-			    (_AnonymousUnionForVariantUtf8DataResultImpl_DONT_USE){ .ok = value } \
-		}; \
+		    ._variant_tag_for_utf8_data_result_tag_member = Utf8DataResultTypeOk, \
+		    ._variant_data_for_utf8_data_result_data_member = \
+		        (_AnonymousUnionForVariantUtf8DataResultImpl_DONT_USE){.ok = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline Utf8Data \
@@ -9597,10 +9565,9 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline Utf8DataResult \
 	new_utf8_data_result_error(tstr_static const value) { \
 		return (Utf8DataResult){ \
-			._variant_tag_for_utf8_data_result_tag_member = Utf8DataResultTypeError, \
-			._variant_data_for_utf8_data_result_data_member = \
-			    (_AnonymousUnionForVariantUtf8DataResultImpl_DONT_USE){ .error = value } \
-		}; \
+		    ._variant_tag_for_utf8_data_result_tag_member = Utf8DataResultTypeError, \
+		    ._variant_data_for_utf8_data_result_data_member = \
+		        (_AnonymousUnionForVariantUtf8DataResultImpl_DONT_USE){.error = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline tstr_static \
@@ -10168,25 +10135,23 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_MAYBE_UNUSED static inline AllocatorFunctionHandleContent \
 	new_allocator_function_handle_content_fail_always(void) { \
 		return (AllocatorFunctionHandleContent){ \
-			._variant_tag_for_allocator_function_handle_content_tag_member = \
-			    AllocatorFunctionHandleTypeFailAlways, \
-			._variant_data_for_allocator_function_handle_content_data_member = \
-			    (_AnonymousUnionForVariantAllocatorFunctionHandleContentImpl_DONT_USE){} \
-		}; \
+		    ._variant_tag_for_allocator_function_handle_content_tag_member = \
+		        AllocatorFunctionHandleTypeFailAlways, \
+		    ._variant_data_for_allocator_function_handle_content_data_member = \
+		        (_AnonymousUnionForVariantAllocatorFunctionHandleContentImpl_DONT_USE){}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD \
 	JSON_VARIANTS_MAYBE_UNUSED static inline AllocatorFunctionHandleContent \
 	new_allocator_function_handle_content_fail_after(size_t const count) { \
 		return (AllocatorFunctionHandleContent){ \
-			._variant_tag_for_allocator_function_handle_content_tag_member = \
-			    AllocatorFunctionHandleTypeFailAfter, \
-			._variant_data_for_allocator_function_handle_content_data_member = \
-			    (_AnonymousUnionForVariantAllocatorFunctionHandleContentImpl_DONT_USE){ \
-			        .fail_after = \
-			            (_variant_impl_unnamed_struct_for_variant_allocator_function_handle_content_id_13_name_fail_after_impl_){ \
-			                .count = count } } \
-		}; \
+		    ._variant_tag_for_allocator_function_handle_content_tag_member = \
+		        AllocatorFunctionHandleTypeFailAfter, \
+		    ._variant_data_for_allocator_function_handle_content_data_member = \
+		        (_AnonymousUnionForVariantAllocatorFunctionHandleContentImpl_DONT_USE){ \
+		            .fail_after = \
+		                (_variant_impl_unnamed_struct_for_variant_allocator_function_handle_content_id_13_name_fail_after_impl_){ \
+		                    .count = count}}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD \
@@ -10226,11 +10191,10 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_MAYBE_UNUSED static inline AllocatorFunctionHandleContent \
 	new_allocator_function_handle_content_fail_never(void) { \
 		return (AllocatorFunctionHandleContent){ \
-			._variant_tag_for_allocator_function_handle_content_tag_member = \
-			    AllocatorFunctionHandleTypeFailNever, \
-			._variant_data_for_allocator_function_handle_content_data_member = \
-			    (_AnonymousUnionForVariantAllocatorFunctionHandleContentImpl_DONT_USE){} \
-		}; \
+		    ._variant_tag_for_allocator_function_handle_content_tag_member = \
+		        AllocatorFunctionHandleTypeFailNever, \
+		    ._variant_data_for_allocator_function_handle_content_data_member = \
+		        (_AnonymousUnionForVariantAllocatorFunctionHandleContentImpl_DONT_USE){}}; \
 	} \
 \
 	_Pragma("GCC poison _impl_get_state_string_for_variant_allocator_function_handle_content") \
@@ -10628,10 +10592,9 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonSchemaRegexResult \
 	new_json_schema_regex_result_ok(JsonSchemaRegex* const value) { \
 		return (JsonSchemaRegexResult){ \
-			._variant_tag_for_json_schema_regex_result_tag_member = JsonSchemaRegexResultTypeOk, \
-			._variant_data_for_json_schema_regex_result_data_member = \
-			    (_AnonymousUnionForVariantJsonSchemaRegexResultImpl_DONT_USE){ .ok = value } \
-		}; \
+		    ._variant_tag_for_json_schema_regex_result_tag_member = JsonSchemaRegexResultTypeOk, \
+		    ._variant_data_for_json_schema_regex_result_data_member = \
+		        (_AnonymousUnionForVariantJsonSchemaRegexResultImpl_DONT_USE){.ok = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonSchemaRegex* \
@@ -10662,11 +10625,10 @@ __INTERNAL_VARIANT_DECLARATION_START_IMPL_()
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonSchemaRegexResult \
 	new_json_schema_regex_result_error(JsonSchemaRegexError const value) { \
 		return (JsonSchemaRegexResult){ \
-			._variant_tag_for_json_schema_regex_result_tag_member = \
-			    JsonSchemaRegexResultTypeError, \
-			._variant_data_for_json_schema_regex_result_data_member = \
-			    (_AnonymousUnionForVariantJsonSchemaRegexResultImpl_DONT_USE){ .error = value } \
-		}; \
+		    ._variant_tag_for_json_schema_regex_result_tag_member = \
+		        JsonSchemaRegexResultTypeError, \
+		    ._variant_data_for_json_schema_regex_result_data_member = \
+		        (_AnonymousUnionForVariantJsonSchemaRegexResultImpl_DONT_USE){.error = value}}; \
 	} \
 \
 	JSON_VARIANTS_NODISCARD JSON_VARIANTS_MAYBE_UNUSED static inline JsonSchemaRegexError \
