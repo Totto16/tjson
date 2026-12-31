@@ -52,7 +52,7 @@ jobs:
 
           meson setup build -Dbuildtype=release --fatal-meson-warnings
 
-          meson compile -C build generated_sources
+          meson compile -C build json_generated_sources
 
       #TODO: wait for this to work correctly, see https://github.com/llvm/llvm-project/pull/192260
       #  - name: Verify clang-tidy

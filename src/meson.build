@@ -153,8 +153,8 @@ else
     )
 
 
-    generated_sources = alias_target(
-        'generated_sources',
+    json_generated_sources = alias_target(
+        'json_generated_sources',
         json_variants_generated_tgt,
     )
 
