@@ -164,7 +164,10 @@ else
 
     json_variants_dep = declare_dependency(
         version: meson.project_version(),
-        sources: [json_variants_generated_tgt,json_impl_variants_generated_tgt],
+        sources: [
+            json_variants_generated_tgt,
+            json_impl_variants_generated_tgt,
+        ],
         compile_args: ['-D_TJSON_USE_VARIANT_IMPL=1'],
     )
 
