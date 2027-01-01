@@ -6,6 +6,8 @@
 #include <string.h>
 #include <unistd.h>
 
+#include <utility>
+
 // don't use those here
 #undef TJSON_MALLOC
 #undef TJSON_CALLOC
@@ -29,16 +31,17 @@ TempDir::TempDir() {
 }
 
 TempDir::~TempDir() noexcept(false) {
-	if(this->m_dir == nullptr) {
+	std::unique_ptr<std::string> dir = std::exchange(this->m_dir, nullptr);
+
+	if(dir == nullptr) {
 		return;
 	}
 
-	const auto res = rmdir(this->m_dir->c_str());
+	const auto res = rmdir(dir->c_str());
 
 	if(res != 0) {
 		throw std::runtime_error{std::string{"rmdir failed: "} + strerror(errno)};
 	}
-	this->m_dir = nullptr;
 }
 
 TempDir::TempDir(TempDir&& other) noexcept : m_dir{std::move(other.m_dir)} {
